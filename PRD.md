@@ -117,13 +117,14 @@ Curious general readers arriving from a shared link, on phones as often as deskt
     route line and every demo, `< 520` for route labels), so the harness uses four regimes with
     element widths consistent with each viewport: desktop (>860, demos ≥700), 764–860 (no
     hero offset, `#prof` ≥700), tablet (`#prof` 520–699) and phone (<520). The 600 px rules are
-    CSS-only and are left to the eyeball check. `ResizeObserver` fires once per observed
-    element, in observation order, after boot (`heroRO` watches two); `sized()` also calls
-    synchronously;
+    CSS-only and are left to the eyeball check. `ResizeObserver` delivers one batch per
+    observer with all its entries, as browsers do, after boot and on resize (`heroRO` watches
+    two); `sized()` also calls synchronously. `#sq` keeps its 300 px `min-width`;
   - `matchMedia` for reduced motion (it is read once at boot);
   - a recording 2D context for `#cv` and the offscreen canvas: method calls and property sets
     (`fillStyle`, `globalAlpha`, `font`, `letterSpacing`, `textAlign`, `textBaseline`), a
-    deterministic width-per-character `measureText` tuned so the scenarios hit every
+    deterministic `measureText` from a rough grotesque's per-glyph widths plus letter spacing,
+    with a wide-font scenario (the fallback font, ×1.6) and a 320×480 one, so the scenarios hit every
     fallback (long, short and no ring detail; shrunk core text), with a coverage test that
     each branch is reached; canvas `width`/`height` writes. Run once with `letterSpacing` on
     the context and once without, since `'letterSpacing' in c` picks a branch;

@@ -1,0 +1,426 @@
+{
+ "id": "all-visible",
+ "static": {
+  "text": "Every click is wrapped four times Your browser writes a requestYou click a link. The browser composes a short HTTP message: please send me this page. It has already looked up the address and opened a connection.TLS seals itBefore the message leaves the browser, TLS encrypts it. From here until the server, nobody handling it can read what you asked for.Transport adds a port and a numberTCP notes where these bytes belong in the conversation, so losses can be spotted. Port 443 says which program on the server should get them.Network adds the destinationIP writes on the sender and the final destination. It also sets the time to live to 64, the most routers this packet may pass through.Link names the next machineThe Wi-Fi frame is addressed only to your home router, not to the website. A checksum goes on the end to catch damage.Physical breaks it into bitsEvery one and zero becomes a change in a radio wave. All those labels are now just a pattern in the air.Your router opens the outer ringIt discards the Wi-Fi frame and reads the IP address. It also swaps your private address and port for its public ones (NAT), so the whole house can share one address.The next router does the sameA new frame and a new cable, but the same packet inside. The provider's router lowers the time to live and picks the next hop. Real trips often repeat this 10 to 20 times.The last hop reaches the serverAnother fresh frame, addressed to the server this time. The routers never looked at your message.The server unwraps itLink confirms the frame is undamaged. Network confirms the address is its own. Transport puts the bytes in order and confirms they arrived.The server reads your requestTLS unlocks it, and the web server sees exactly what your browser wrote. Neither program had to know about anything below.The page comes back the same wayThe reply is too big for one packet, so it is split into many. Each makes the trip on its own, and your laptop puts the page back together.HTTP request: GET / from example.com 1×1 of 12 Application Programs agree on what to say.This is the layer you touch. Your browser and the server speak HTTP. Mail apps speak SMTP and IMAP. None of them know or care how the bytes get there. Waiting is mostly round trips. Drag the server further away.One round trip: 120 ms DNS finds the addressIt turns example.com into a number such as 198.51.100.20, because the layers below only deal in numbers.TLS keeps it privateIt proves the server's identity, then encrypts. Everyone along the way can carry the message, but not read it. Transport A reliable conversation on an unreliable road.The network below may lose, delay or reorder anything. TCP numbers every byte, the receiver confirms what arrived, and the sender repeats whatever goes missing. Choose a packet to lose.123456Six packets set off. Ports pick the programOne machine runs many conversations. Port 443 means the secure web server, and a temporary port marks your browser's side.TCP also watches its speedLoss usually means a crowded road, so it slows down and then probes for more room. Network Every router picks only the next hop.IP gives each machine an address that works across the world. No router knows the whole journey. Each compares the destination with its table, chooses the most specific match, and passes the packet on. Tap a line to cut it. Lower numbers are cheaper links.You → A → C → D → Site. Total cost 8.Cut the routeRepair all A network of networksTens of thousands of separately run networks use BGP to tell each other which addresses they can reach. Business deals shape those routes as much as distance does.Lost packets don't circle foreverEvery router subtracts one from the packet's time to live (TTL). At zero, it is thrown away. Link To the next machine, and no further.Ethernet and Wi-Fi carry a frame across a single hop. It is addressed to a hardware (MAC) address nearby, and it is thrown away and rebuilt at every router. Send a frame. The first time, the switch doesn't know the port, so it tries them all.PhoneTVPrinterMake it forgetThe laptop sends a frame to the switch. Two addresses, two jobsThe IP address names the final destination. The MAC address names whoever is next. ARP, or Neighbor Discovery on IPv6, finds the MAC address for a local IP address.Damage is caught here firstA checksum on every frame exposes flipped bits, and a bad frame is dropped. Physical Ones and zeros become something real.At the bottom there are no messages, only voltage on copper, light in glass, or radio through air. This layer decides what a one looks like and how fast they can follow each other. Type up to three letters and see them on the wire.Simplified to one bit per beat. Real links pack several bits into each one. Distance has a hard floorLight in ordinary glass fiber covers about 200,000 km a second. The 5,600 km from New York to London takes at least 28 ms each way, however fast the equipment is.Oceans are crossed by cableNearly all traffic between continents runs through fiber on the seabed, not satellites. All that wrapping weighs almost nothing 1,438bytes of your data, about 95%18Link20Network20Transport22TLS A full-size Ethernet frame is 1,518 bytes, drawn here to scale. Uses IPv4 and TCP without options, and one TLS 1.3 record per packet. Large TLS records span several packets, so the real cost is often lower. Five layers here, seven in the textbook The OSI model splits the top layer into three. It's why engineers call a router \"layer 3\", but the internet was built on the simpler TCP/IP model. ApplicationMessages, addressed by name or URL. Handled by apps and servers.7Application6Presentation5SessionTransportSegments and datagrams, addressed by port. Handled by the operating system.4TransportNetworkPackets, addressed by IP address. Handled by routers.3NetworkLinkFrames, addressed by MAC address. Handled by switches and access points.2Data linkPhysicalBits, with no address. Carried by cables and antennas.1Physical Read the standards: HTTP, TLS 1.3, TCP, QUIC, IPv4, IPv6 and the layer model.",
+  "links": [
+   "HTTP -> https://www.rfc-editor.org/rfc/rfc9110",
+   "TLS 1.3 -> https://www.rfc-editor.org/rfc/rfc8446",
+   "TCP -> https://www.rfc-editor.org/rfc/rfc9293",
+   "QUIC -> https://www.rfc-editor.org/rfc/rfc9000",
+   "IPv4 -> https://www.rfc-editor.org/rfc/rfc791",
+   "IPv6 -> https://www.rfc-editor.org/rfc/rfc8200",
+   "the layer model -> https://www.rfc-editor.org/rfc/rfc1122"
+  ],
+  "built": [
+   "3b0d39e0f4ee574dd3a3e0bd029ac0fe6f0307ff8ed92d6fda9921db46db5433",
+   "01d3d73e8d84e560404a4631601b823aca9c14e1d17d4e8406f7c89091d96c86",
+   "29e91ddf13bda9c633c423b9596fae5c7c3e7dc721a4d3e94d0a7da5b2a29ab3",
+   "0fea6d502904e84188643d0ef72cec8119d1a4a3272b651f7f2948d26f3bd063",
+   "889421c2c92abbf79dd205f1352a99cd1b496616c43c0296d6553ea3a6931ffb",
+   "ed961da0c783069809a965d8fa27ead56f6b6e6857b84fbcf6bd5c7aad21ee9d"
+  ],
+  "a11y": [
+   "lang=en",
+   "title=How the internet's layers work",
+   "canvas#cv role=img label=Your request as nested colour squares. Each layer adds a ring around it. On the wire the squares break into bits, and at the server the rings come off again. live=null",
+   "button#prev role=null label=Previous step live=null",
+   "button#play role=null label=Pause live=null",
+   "button#next role=null label=Next step live=null",
+   "button#speed role=null label=Playback speed live=null",
+   "input#scrub role=null label=Position in the journey live=null",
+   "button# role=null label=Lose packet 1 live=null",
+   "button# role=null label=Lose packet 2 live=null",
+   "button# role=null label=Lose packet 3 live=null",
+   "button# role=null label=Lose packet 4 live=null",
+   "button# role=null label=Lose packet 5 live=null",
+   "button# role=null label=Lose packet 6 live=null",
+   "svg#sTra role=img label=TCP resends the lost packet and holds later ones until it arrives. UDP carries on without it. live=null",
+   "svg#sNet role=group label=Map of routers between you and a site live=null",
+   "p#oNet role=null label=null live=polite",
+   "svg#sLin role=img label=A switch joining a laptop, phone, television and printer live=null",
+   "p#oLin role=null label=null live=polite",
+   "svg#sPhy role=img label=The same bits drawn as voltage, light pulses and a radio wave live=null",
+   "div#frame role=img label=A 1,518 byte frame drawn to scale: 80 bytes of labels and 1,438 bytes of your data live=null"
+  ]
+ },
+ "records": [
+  {
+   "label": "boot",
+   "text": {
+    "dat": "HTTP request: GET / from example.com",
+    "cnt": "1 of 12",
+    "rttl": "One round trip: 120 ms",
+    "oTra": "Six packets set off.",
+    "oNet": "You → A → C → D → Site. Total cost 8.",
+    "oLin": "The laptop sends a frame to the switch.",
+    "speed": "1×"
+   },
+   "attrs": {
+    "hero": "",
+    "caption": "0",
+    "play": "Pause",
+    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
+    "scrub": "0",
+    "scrubText": "Step 1 of 12: Your browser writes a request",
+    "scrubMax": "98.75",
+    "cut": "false",
+    "lose": "o:false o:false null:true o:false o:false o:false",
+    "txt": "Hi"
+   },
+   "svg": {
+    "prof": "e4ad129b1fff8b5b21a9612e26dd9822671f6acefda689d65c31033b19d826a2",
+    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
+    "sTra": "563c65693473e0bf1b922f5254bdf30ef8eaa0b2329044b5e1f007e30c730fe7",
+    "sNet": "f4f5e412950668b598175c86d3e320ae4a9854bf027744eb0b10022e8304b9d4",
+    "sLin": "566f76618323b6b791d46f48e30839bf7dbcf9c1d50c053b19ee9dd0a7efbc2e",
+    "sPhy": "a4385c6c0504896869cc73befc5ecb1454788d06b5a83c87a149f70b4a6fad2a"
+   },
+   "canvases": {
+    "cv": {
+     "calls": 7,
+     "hash": "f571eb56eeccd32f87f35c5d3c34bb4e24a90d178980bb9f76230a0c542d4047"
+    },
+    "off": {
+     "calls": 2,
+     "hash": "9fbf8dfda96ba2912ca27496851b17f208eaecb88f08f58352ffe94a467a81f7"
+    }
+   }
+  },
+  {
+   "label": "1:frames",
+   "text": {
+    "dat": "HTTP request: GET / from example.com",
+    "cnt": "1 of 12",
+    "rttl": "One round trip: 120 ms",
+    "oTra": "Six packets set off.",
+    "oNet": "You → A → C → D → Site. Total cost 8.",
+    "oLin": "Only the Phone answers. The others ignore a frame that isn't theirs.",
+    "speed": "1×"
+   },
+   "attrs": {
+    "hero": "",
+    "caption": "0",
+    "play": "Pause",
+    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
+    "scrub": "2.499999999999999",
+    "scrubText": "Step 1 of 12: Your browser writes a request",
+    "scrubMax": "98.75",
+    "cut": "false",
+    "lose": "o:false o:false null:true o:false o:false o:false",
+    "txt": "Hi"
+   },
+   "svg": {
+    "prof": "e4ad129b1fff8b5b21a9612e26dd9822671f6acefda689d65c31033b19d826a2",
+    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
+    "sTra": "cef2922936b1cba65c191a10cf3714e05224450753a7bc7b79c30e90b10776d9",
+    "sNet": "6a9bacaecddbe776eb42a7e3d8595e33949f5ea3a480ab2906fa1fa6beadf9e0",
+    "sLin": "dbbff4ee21c731cd5aff20667d3ba87631c1fa49f44e5091ecca8906ef240436",
+    "sPhy": "83ff137335b31688478116b6a39d2006d6e00eb63d879b7bbf7554fbc38f2fae"
+   },
+   "canvases": {
+    "cv": {
+     "calls": 776,
+     "hash": "4a1914300efc2f189c23f01332182d0833e09ef91d24d1017ceda271109f6787"
+    },
+    "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  },
+  {
+   "label": "2:frames",
+   "text": {
+    "dat": "HTTP request: GET / from example.com",
+    "cnt": "1 of 12",
+    "rttl": "One round trip: 120 ms",
+    "oTra": "Packet 3 is gone. TCP holds the later ones back until it can fill the gap.",
+    "oNet": "You → A → C → D → Site. Total cost 8.",
+    "oLin": "The reply taught the switch where the Phone is. Send again to see the difference.",
+    "speed": "1×"
+   },
+   "attrs": {
+    "hero": "",
+    "caption": "0",
+    "play": "Pause",
+    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
+    "scrub": "4.99999999999999",
+    "scrubText": "Step 1 of 12: Your browser writes a request",
+    "scrubMax": "98.75",
+    "cut": "false",
+    "lose": "o:false o:false null:true o:false o:false o:false",
+    "txt": "Hi"
+   },
+   "svg": {
+    "prof": "e4ad129b1fff8b5b21a9612e26dd9822671f6acefda689d65c31033b19d826a2",
+    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
+    "sTra": "c961046c957da30296e1e3e0fa018539afd0734aeabfda1ae373ccc008f20793",
+    "sNet": "40d76ac9a2d086c9b58d957d260b25dda7f8c8f4772d4cc41f75d27b92b4554f",
+    "sLin": "2443f3ca8e62ffc044a5de6e0e392853c506f134f8ee6db86e9404243acbb7a3",
+    "sPhy": "3287d22ad9d3d8142fe839e060642191479414dc0103684aa8db1a2703466d3e"
+   },
+   "canvases": {
+    "cv": {
+     "calls": 1050,
+     "hash": "06d32d5575cda142c57cc7a4860fce6fc1dda137aebccbb2ae283fa2cbe13b98"
+    },
+    "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  },
+  {
+   "label": "3:frames",
+   "text": {
+    "dat": "TLS: Encrypted",
+    "cnt": "2 of 12",
+    "rttl": "One round trip: 120 ms",
+    "oTra": "No confirmation came for 3, so TCP sends it again.",
+    "oNet": "You → A → C → D → Site. Total cost 8.",
+    "oLin": "The reply taught the switch where the Phone is. Send again to see the difference.",
+    "speed": "1×"
+   },
+   "attrs": {
+    "hero": "",
+    "caption": "1",
+    "play": "Pause",
+    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
+    "scrub": "7.499999999999981",
+    "scrubText": "Step 2 of 12: TLS seals it",
+    "scrubMax": "98.75",
+    "cut": "false",
+    "lose": "o:false o:false null:true o:false o:false o:false",
+    "txt": "Hi"
+   },
+   "svg": {
+    "prof": "e4ad129b1fff8b5b21a9612e26dd9822671f6acefda689d65c31033b19d826a2",
+    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
+    "sTra": "68c634186e9d7dfc61375cf1205c61f67c08cc40ff69d3ac56835fc92268352f",
+    "sNet": "26226dc62bcc794002320bdaf9c2f83ecb361c57b54ce3ba56214ad471b66bc3",
+    "sLin": "b46889bab5768569d33a3950b7c2fdd285938d43ec6e3af5c5ecd11c5603b239",
+    "sPhy": "df0d01b49a5b2882adee28f21505061cc46d84e7b87367b7081a42a5b893ef92"
+   },
+   "canvases": {
+    "cv": {
+     "calls": 2086,
+     "hash": "ce9f355d7f19d96f6c29e900f5bf47659adddf3074d29830a97e8ccb20cfbe4c"
+    },
+    "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  },
+  {
+   "label": "4:frames",
+   "text": {
+    "dat": "TLS: Encrypted",
+    "cnt": "2 of 12",
+    "rttl": "One round trip: 120 ms",
+    "oTra": "TCP delivers everything, a little late. UDP is on time with a hole, which suits live calls and games.",
+    "oNet": "You → A → C → D → Site. Total cost 8.",
+    "oLin": "The reply taught the switch where the Phone is. Send again to see the difference.",
+    "speed": "1×"
+   },
+   "attrs": {
+    "hero": "",
+    "caption": "1",
+    "play": "Pause",
+    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
+    "scrub": "10.000000000000007",
+    "scrubText": "Step 2 of 12: TLS seals it",
+    "scrubMax": "98.75",
+    "cut": "false",
+    "lose": "o:false o:false null:true o:false o:false o:false",
+    "txt": "Hi"
+   },
+   "svg": {
+    "prof": "e4ad129b1fff8b5b21a9612e26dd9822671f6acefda689d65c31033b19d826a2",
+    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
+    "sTra": "eea1ca2bacc7cd27bc8ade836616357aec107209c957baf3174cf10c6ad9b8fe",
+    "sNet": "40d76ac9a2d086c9b58d957d260b25dda7f8c8f4772d4cc41f75d27b92b4554f",
+    "sLin": "b46889bab5768569d33a3950b7c2fdd285938d43ec6e3af5c5ecd11c5603b239",
+    "sPhy": "322851a763ab3d5b85d2fd8c0566d58e70aa80fd902420aca518be771da803cc"
+   },
+   "canvases": {
+    "cv": {
+     "calls": 3840,
+     "hash": "1649b61104f29f6e977c782e90001b9d00d56505fb0ee0b54e207220bff46c58"
+    },
+    "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  },
+  {
+   "label": "5:frames",
+   "text": {
+    "dat": "TLS: Encrypted",
+    "cnt": "2 of 12",
+    "rttl": "One round trip: 120 ms",
+    "oTra": "TCP delivers everything, a little late. UDP is on time with a hole, which suits live calls and games.",
+    "oNet": "You → A → C → D → Site. Total cost 8.",
+    "oLin": "The reply taught the switch where the Phone is. Send again to see the difference.",
+    "speed": "1×"
+   },
+   "attrs": {
+    "hero": "",
+    "caption": "1",
+    "play": "Pause",
+    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
+    "scrub": "12.500000000000043",
+    "scrubText": "Step 2 of 12: TLS seals it",
+    "scrubMax": "98.75",
+    "cut": "false",
+    "lose": "o:false o:false null:true o:false o:false o:false",
+    "txt": "Hi"
+   },
+   "svg": {
+    "prof": "e4ad129b1fff8b5b21a9612e26dd9822671f6acefda689d65c31033b19d826a2",
+    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
+    "sTra": "eea1ca2bacc7cd27bc8ade836616357aec107209c957baf3174cf10c6ad9b8fe",
+    "sNet": "26226dc62bcc794002320bdaf9c2f83ecb361c57b54ce3ba56214ad471b66bc3",
+    "sLin": "b46889bab5768569d33a3950b7c2fdd285938d43ec6e3af5c5ecd11c5603b239",
+    "sPhy": "8e452c675b9dac92873c7175e62bc957716ec152f898aab98a790793704b2f38"
+   },
+   "canvases": {
+    "cv": {
+     "calls": 3800,
+     "hash": "511861073853a1171ab730869adf291e120c709e46bcf5d29f7c11f307211788"
+    },
+    "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  },
+  {
+   "label": "6:frames",
+   "text": {
+    "dat": "Transport: Port 51514 to 443",
+    "cnt": "3 of 12",
+    "rttl": "One round trip: 120 ms",
+    "oTra": "Six packets set off.",
+    "oNet": "You → A → C → D → Site. Total cost 8.",
+    "oLin": "The reply taught the switch where the Phone is. Send again to see the difference.",
+    "speed": "1×"
+   },
+   "attrs": {
+    "hero": "dk",
+    "caption": "2",
+    "play": "Pause",
+    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
+    "scrub": "15.000000000000078",
+    "scrubText": "Step 3 of 12: Transport adds a port and a number",
+    "scrubMax": "98.75",
+    "cut": "false",
+    "lose": "o:false o:false null:true o:false o:false o:false",
+    "txt": "Hi"
+   },
+   "svg": {
+    "prof": "b168dfbdda534e78eb0865f22610f75102df78a0024b92a00167ed2229f92cde",
+    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
+    "sTra": "fb0965d9da5147e9fab8d8b4f57e9124f0f0fd47fd72f6b84192b1ca85d31d9c",
+    "sNet": "da420f6b90ca3123468a802e6e754cfc01f86b07ef1dcf7c43b3d2f8075caeec",
+    "sLin": "b46889bab5768569d33a3950b7c2fdd285938d43ec6e3af5c5ecd11c5603b239",
+    "sPhy": "597f2a7a20a1c7d217b3e962dfdb481b559f674efe5172c8b78a970debd9e3b2"
+   },
+   "canvases": {
+    "cv": {
+     "calls": 4166,
+     "hash": "0d65dbcd93ff5fe8f37d6d1b3d6b3ad558721fabecc14569d0b8d419e4a4e830"
+    },
+    "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  },
+  {
+   "label": "7:frames",
+   "text": {
+    "dat": "Transport: Port 51514 to 443",
+    "cnt": "3 of 12",
+    "rttl": "One round trip: 120 ms",
+    "oTra": "Packet 3 is gone. TCP holds the later ones back until it can fill the gap.",
+    "oNet": "You → A → C → D → Site. Total cost 8.",
+    "oLin": "The reply taught the switch where the Phone is. Send again to see the difference.",
+    "speed": "1×"
+   },
+   "attrs": {
+    "hero": "dk",
+    "caption": "2",
+    "play": "Pause",
+    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
+    "scrub": "17.500000000000114",
+    "scrubText": "Step 3 of 12: Transport adds a port and a number",
+    "scrubMax": "98.75",
+    "cut": "false",
+    "lose": "o:false o:false null:true o:false o:false o:false",
+    "txt": "Hi"
+   },
+   "svg": {
+    "prof": "b168dfbdda534e78eb0865f22610f75102df78a0024b92a00167ed2229f92cde",
+    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
+    "sTra": "40867f269b65eeda85360a3eb8614ed125ff1798a47d1a3bb5037576dd5d0ea3",
+    "sNet": "26226dc62bcc794002320bdaf9c2f83ecb361c57b54ce3ba56214ad471b66bc3",
+    "sLin": "b46889bab5768569d33a3950b7c2fdd285938d43ec6e3af5c5ecd11c5603b239",
+    "sPhy": "0fc366591e83b25f83384877529fc4bd285958b0d80648787d95a3e347a0fcab"
+   },
+   "canvases": {
+    "cv": {
+     "calls": 4600,
+     "hash": "3c2741d45ef03e202e49a564136ae85f9c95989872cd7e99cb97c76949b98c7b"
+    },
+    "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  },
+  {
+   "label": "8:frames",
+   "text": {
+    "dat": "Transport: Port 51514 to 443",
+    "cnt": "4 of 12",
+    "rttl": "One round trip: 120 ms",
+    "oTra": "Packet 3 is gone. TCP holds the later ones back until it can fill the gap.",
+    "oNet": "You → A → C → D → Site. Total cost 8.",
+    "oLin": "The reply taught the switch where the Phone is. Send again to see the difference.",
+    "speed": "1×"
+   },
+   "attrs": {
+    "hero": "dk",
+    "caption": "3",
+    "play": "Pause",
+    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
+    "scrub": "20.00000000000015",
+    "scrubText": "Step 4 of 12: Network adds the destination",
+    "scrubMax": "98.75",
+    "cut": "false",
+    "lose": "o:false o:false null:true o:false o:false o:false",
+    "txt": "Hi"
+   },
+   "svg": {
+    "prof": "8a582319761ec0c8b87faea81a01089235a1cd0a76a745cbb8843f5e8a6ea617",
+    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
+    "sTra": "a5d42e74ffde2acef33acbca297ead90ac2a279175e7897e375a959e0956681b",
+    "sNet": "da420f6b90ca3123468a802e6e754cfc01f86b07ef1dcf7c43b3d2f8075caeec",
+    "sLin": "b46889bab5768569d33a3950b7c2fdd285938d43ec6e3af5c5ecd11c5603b239",
+    "sPhy": "9e60e45625adb752d04379393e1b043fac3e7021ed1110ff67aaf7dbc7483520"
+   },
+   "canvases": {
+    "cv": {
+     "calls": 4600,
+     "hash": "f6f048ce3460c2259df20eb074024991b307b6bf94b9aa858646a7d90aa3d03a"
+    },
+    "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  }
+ ]
+}
