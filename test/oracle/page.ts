@@ -27,6 +27,8 @@ export type Action =
   | { input: string; value: string }
   /** Pointer down at the first point, then moves with the button held. Page coordinates. */
   | { drag: [number, number][] }
+  /** A pointer move with no button held. Page coordinates. */
+  | { hover: [number, number] }
   | { hide: string }
   | { show: string }
   | { resize: number };
@@ -38,14 +40,48 @@ const q9 = (v: number): number | string => {
   if (Object.is(v, -0)) return "#-0";
   return Number.isFinite(v) ? Number(v.toPrecision(9)) : `#${v}`;
 };
-const encodeLog = (log: unknown): string =>
-  JSON.stringify(log, (_k, v) => (typeof v === "number" ? q9(v) : v));
-/** Markup carries floats as text; quantize them the same way for the committed hashes. */
+/** Text carries floats too (SVG markup, `font` and `letterSpacing` values); quantize them alike. */
 const quantizeText = (s: string): string =>
-  s.replace(/-?\d+\.\d+(?:e[-+]?\d+)?/g, (n) => String(q9(Number(n))));
+  s.replace(/-?\d+(?:\.\d+(?:e[-+]?\d+)?|e[-+]?\d+)/g, (n) => String(q9(Number(n))));
+const encodeLog = (log: unknown): string =>
+  JSON.stringify(log, (_k, v) =>
+    typeof v === "number" ? q9(v) : typeof v === "string" ? quantizeText(v) : v,
+  );
 const sha = (s: string): string => createHash("sha256").update(s).digest("hex");
 
 const FONT_PX = /(\d+(?:\.\d+)?)px/;
+/** The 2D methods a page may call; anything else reads as undefined, as in a browser. */
+const METHODS = new Set([
+  "arc",
+  "beginPath",
+  "clearRect",
+  "clip",
+  "closePath",
+  "drawImage",
+  "ellipse",
+  "fill",
+  "fillRect",
+  "fillText",
+  "getImageData",
+  "lineTo",
+  "measureText",
+  "moveTo",
+  "putImageData",
+  "rect",
+  "resetTransform",
+  "restore",
+  "rotate",
+  "roundRect",
+  "save",
+  "scale",
+  "setLineDash",
+  "setTransform",
+  "stroke",
+  "strokeRect",
+  "strokeText",
+  "transform",
+  "translate",
+]);
 const glyphEm = (ch: string): number =>
   /[ ./,:'ijlrtfI1]/.test(ch)
     ? 0.3
@@ -84,7 +120,7 @@ class Recorder {
         ? `canvas:${names.get(a as HTMLCanvasElement)}`
         : (a as Call[number]);
     return new Proxy({} as CanvasRenderingContext2D, {
-      has: (_t, key) => key in this.props,
+      has: (_t, key) => key === "canvas" || key in this.props || METHODS.has(String(key)),
       get: (_t, key: string) => {
         if (key === "canvas") return this.canvas;
         if (key in this.props) return this.props[key];
@@ -100,6 +136,7 @@ class Recorder {
             return { width: em * px * this.glyphScale + [...s].length * ls };
           };
         }
+        if (!METHODS.has(key)) return undefined;
         return (...args: unknown[]) => {
           this.log.push([key, ...args.map(arg)]);
         };
@@ -142,6 +179,8 @@ export class Page {
   readonly errors: string[] = [];
   /** Full logs since the last record, for lockstep diffs against another page. */
   lastLogs: Record<string, Call[]> = {};
+  /** The DOM state (SVG markup and text) after every frame since the last record. */
+  private frameLog: Call[] = [];
 
   private constructor(private readonly o: PageOptions) {
     this.L = layout(o.width, o.height);
@@ -244,7 +283,8 @@ export class Page {
       if (!r) {
         r = new Recorder(c, o.letterSpacing ?? true, o.glyphScale ?? 1);
         page.recorders.set(c, r);
-        page.names.set(c, c.id || "off");
+        const unnamed = [...page.names.values()].filter((n) => n.startsWith("off")).length;
+        page.names.set(c, c.id || (unnamed ? `off${unnamed + 1}` : "off"));
       }
       return r;
     };
@@ -288,6 +328,7 @@ export class Page {
         const queue = this.raf;
         this.raf = [];
         for (const cb of queue) cb(this.now);
+        this.frameLog.push([this.domState()]);
       }
     } else if ("click" in a) {
       this.el(a.click).dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
@@ -303,6 +344,17 @@ export class Page {
           new w.PointerEvent(type, { clientX, clientY, buttons: 1, pointerId: 1, bubbles: true }),
         );
       });
+    } else if ("hover" in a) {
+      const [clientX, clientY] = a.hover;
+      this.el("#prof").dispatchEvent(
+        new w.PointerEvent("pointermove", {
+          clientX,
+          clientY,
+          buttons: 0,
+          pointerId: 1,
+          bubbles: true,
+        }),
+      );
     } else if ("hide" in a) {
       this.intersect(a.hide, false);
     } else if ("show" in a) {
@@ -316,6 +368,20 @@ export class Page {
         );
     }
     await this.settle();
+  }
+
+  /** Every SVG and output text, as one string. */
+  private domState(): string {
+    const d = this.window.document;
+    const parts: string[] = [];
+    for (const id of SVG_IDS) {
+      const el = d.getElementById(id);
+      parts.push(
+        `${el?.getAttribute("viewBox")}|${(el as HTMLElement | null)?.style.height}|${el?.innerHTML}`,
+      );
+    }
+    for (const id of TEXT_IDS) parts.push(d.getElementById(id)?.textContent ?? "");
+    return parts.join("\n");
   }
 
   record(label: string): PageRecord {
@@ -356,6 +422,10 @@ export class Page {
       this.lastLogs[name] = r.log;
       r.log = [];
     }
+    // Per-frame DOM states, hashed like a canvas log; empty when no frames ran.
+    canvases.frames = { calls: this.frameLog.length, hash: sha(encodeLog(this.frameLog)) };
+    this.lastLogs.frames = this.frameLog;
+    this.frameLog = [];
     return { label, text, attrs, svg, canvases };
   }
 

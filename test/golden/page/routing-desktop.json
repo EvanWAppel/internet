@@ -83,6 +83,10 @@
     "off": {
      "calls": 2,
      "hash": "5d2a1e78f29b9640c5ea537258d8c792d79e2f3a48d869a9352d54f9022a7951"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
@@ -125,6 +129,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 20,
+     "hash": "ba6cb44f9692693051416b414b1ca7f0c2c8251ed680ce7b9a56a2c5182147fd"
     }
    }
   },
@@ -167,6 +175,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 20,
+     "hash": "031b65563de051187abe8d07db6cdf93639dd74b2475ac07f9a20e867869f61f"
     }
    }
   },
@@ -209,6 +221,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 20,
+     "hash": "5e27974017256e84eea71b1ec28d53c336853149610235e28972de9e47708166"
     }
    }
   },
@@ -249,6 +265,10 @@
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
@@ -293,6 +313,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 10,
+     "hash": "d7327007d81423966e5697bb284be38b94d5afef92c638d16d850b55842ff34f"
     }
    }
   },
@@ -333,6 +357,10 @@
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
@@ -377,6 +405,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
@@ -419,6 +451,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 10,
+     "hash": "3a00bff4424d9a600bb8360bb4c4ec0c240b88b2aa2cd1917f22f857e05496a6"
     }
    }
   },
@@ -459,6 +495,10 @@
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
@@ -503,6 +543,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
@@ -545,6 +589,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 10,
+     "hash": "be8f3c35ebfbf592a827c0c60feed81df47e095567087779a1c9c3ec5982aa47"
     }
    }
   },
@@ -585,6 +633,10 @@
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
@@ -629,6 +681,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
@@ -671,6 +727,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 10,
+     "hash": "dc79a4ee273dfd0ca5c2f5bb49ee85d2ba7131369ff2d3ae0de7acb425b135a2"
     }
    }
   },
@@ -711,6 +771,10 @@
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
@@ -755,6 +819,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
@@ -797,6 +865,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 10,
+     "hash": "86bf8e479c3efe1364b2b7c672eccaf1d2434e1e06eb0cc4fd71ea945905acd6"
     }
    }
   },
@@ -837,6 +909,10 @@
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
@@ -881,6 +957,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
@@ -923,6 +1003,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 10,
+     "hash": "02fef26e1ab6e40ef4af640e0c47607392d90d8014011a9b6eb9adb5a94f9eb6"
     }
    }
   },
@@ -963,6 +1047,10 @@
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
@@ -1007,6 +1095,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
@@ -1049,6 +1141,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 10,
+     "hash": "7ddc703e10bdc8d4508697e94d042f2ae59a5567cd3bd1c40cd63b0604ab81b1"
     }
    }
   },
@@ -1089,6 +1185,10 @@
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
@@ -1133,6 +1233,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
@@ -1175,6 +1279,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 10,
+     "hash": "f75bde2682b4395752c997b48f304f030ffc8810f4aba52ef82e255969f945a0"
     }
    }
   },
@@ -1215,6 +1323,10 @@
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
@@ -1259,6 +1371,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
@@ -1301,6 +1417,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 10,
+     "hash": "8535da236f4f49929e7d1bc03d185e959094f23b142b48953f99c31021f99fd2"
     }
    }
   },
@@ -1341,6 +1461,10 @@
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
@@ -1385,6 +1509,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
@@ -1427,6 +1555,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 10,
+     "hash": "2c300a793721af95cb108ee87697d0ebbc40d6c6836c67eb705f2fe6f480435e"
     }
    }
   },
@@ -1467,6 +1599,10 @@
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
@@ -1511,6 +1647,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
@@ -1553,6 +1693,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 10,
+     "hash": "3d71a4bf21337eb41163ea83cfd292f8b369cb661f0fbde4b23dd24ce3897692"
     }
    }
   },
@@ -1593,6 +1737,10 @@
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
@@ -1637,6 +1785,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
@@ -1667,7 +1819,7 @@
     "prof": "b97cad56b3653504ab414c5bc8f28f31addc73634701969250da1b822b42060b",
     "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
     "sTra": "e9982d04db7e60b73ae669ca88f2f27f0cf7031f95c653afa35225763a95cb24",
-    "sNet": "ea6c569175a42d34ca716c38abc8671c0fe2c7881c8135acabdefd85637e924e",
+    "sNet": "557dff8816b354d08b2d085e5533a3a85e32c3be8e7f764e97ee9b9a9fd7eed7",
     "sLin": "9e61335c610aa478f079c506b074c87d811f2a1cd616e82195c3333c6c931176",
     "sPhy": "1c9892c5bda5da7fc898d97283af5f5fc27c3c347fff9b8814c205e2700359f4"
    },
@@ -1679,11 +1831,107 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 30,
+     "hash": "5626b4978d3f89b0a861938eb9f4dcd23177e091da56b880e90f653ea55c807d"
     }
    }
   },
   {
-   "label": "39:click",
+   "label": "39:frames",
+   "text": {
+    "dat": "HTTP request: GET / from example.com",
+    "cnt": "1 of 12",
+    "rttl": "One round trip: 120 ms",
+    "oTra": "Six packets set off.",
+    "oNet": "You → A → C → E → Site. Total cost 9. The packets went around the damage.",
+    "oLin": "The laptop sends a frame to the switch.",
+    "speed": "1×"
+   },
+   "attrs": {
+    "hero": "",
+    "caption": "0",
+    "play": "Pause",
+    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
+    "scrub": "0",
+    "scrubText": "Step 1 of 12: Your browser writes a request",
+    "scrubMax": "98.75",
+    "cut": "false",
+    "lose": "o:false o:false null:true o:false o:false o:false",
+    "txt": "Hi"
+   },
+   "svg": {
+    "prof": "b97cad56b3653504ab414c5bc8f28f31addc73634701969250da1b822b42060b",
+    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
+    "sTra": "e9982d04db7e60b73ae669ca88f2f27f0cf7031f95c653afa35225763a95cb24",
+    "sNet": "3952a6dec5d31cbaecbde321eab09e43703772987008bae0d6981aa873536202",
+    "sLin": "9e61335c610aa478f079c506b074c87d811f2a1cd616e82195c3333c6c931176",
+    "sPhy": "1c9892c5bda5da7fc898d97283af5f5fc27c3c347fff9b8814c205e2700359f4"
+   },
+   "canvases": {
+    "cv": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 30,
+     "hash": "8d1bb2cc4d30b34beec3e893fe710735b65ab9c3994a613d3fdf941034e3afb3"
+    }
+   }
+  },
+  {
+   "label": "40:frames",
+   "text": {
+    "dat": "HTTP request: GET / from example.com",
+    "cnt": "1 of 12",
+    "rttl": "One round trip: 120 ms",
+    "oTra": "Six packets set off.",
+    "oNet": "You → A → C → E → Site. Total cost 9. The packets went around the damage.",
+    "oLin": "The laptop sends a frame to the switch.",
+    "speed": "1×"
+   },
+   "attrs": {
+    "hero": "",
+    "caption": "0",
+    "play": "Pause",
+    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
+    "scrub": "0",
+    "scrubText": "Step 1 of 12: Your browser writes a request",
+    "scrubMax": "98.75",
+    "cut": "false",
+    "lose": "o:false o:false null:true o:false o:false o:false",
+    "txt": "Hi"
+   },
+   "svg": {
+    "prof": "b97cad56b3653504ab414c5bc8f28f31addc73634701969250da1b822b42060b",
+    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
+    "sTra": "e9982d04db7e60b73ae669ca88f2f27f0cf7031f95c653afa35225763a95cb24",
+    "sNet": "800f9fc1382612b3569398902cc0a35fc4a323446f4faec6ab4d74da1df35d96",
+    "sLin": "9e61335c610aa478f079c506b074c87d811f2a1cd616e82195c3333c6c931176",
+    "sPhy": "1c9892c5bda5da7fc898d97283af5f5fc27c3c347fff9b8814c205e2700359f4"
+   },
+   "canvases": {
+    "cv": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 30,
+     "hash": "a1aed2e08f114f3930ca359c3a5d2f5b885f6f4a82afcaccfb69f8c3dfe945a6"
+    }
+   }
+  },
+  {
+   "label": "41:click",
    "text": {
     "dat": "HTTP request: GET / from example.com",
     "cnt": "1 of 12",
@@ -1721,11 +1969,15 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
   {
-   "label": "40:frames",
+   "label": "42:frames",
    "text": {
     "dat": "HTTP request: GET / from example.com",
     "cnt": "1 of 12",
@@ -1751,7 +2003,7 @@
     "prof": "b97cad56b3653504ab414c5bc8f28f31addc73634701969250da1b822b42060b",
     "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
     "sTra": "e9982d04db7e60b73ae669ca88f2f27f0cf7031f95c653afa35225763a95cb24",
-    "sNet": "b36ef0f6d7e8d48dbf318c2a61e5dcd1b3b9a3db24bb29b5f2da7f43e2cc5d75",
+    "sNet": "fa7ec9698f2b729738ecaedf705c70fdf8965c9ec2f3b0268e8c66ebd52594c0",
     "sLin": "9e61335c610aa478f079c506b074c87d811f2a1cd616e82195c3333c6c931176",
     "sPhy": "1c9892c5bda5da7fc898d97283af5f5fc27c3c347fff9b8814c205e2700359f4"
    },
@@ -1763,11 +2015,107 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 30,
+     "hash": "fe06b1befbc54e0857381ac6237f29ef2977fb5ff6a57727c6bde27197bafc0f"
     }
    }
   },
   {
-   "label": "41:click",
+   "label": "43:frames",
+   "text": {
+    "dat": "HTTP request: GET / from example.com",
+    "cnt": "1 of 12",
+    "rttl": "One round trip: 120 ms",
+    "oTra": "Six packets set off.",
+    "oNet": "You → A → D → Site. Total cost 10. The packets went around the damage.",
+    "oLin": "The laptop sends a frame to the switch.",
+    "speed": "1×"
+   },
+   "attrs": {
+    "hero": "",
+    "caption": "0",
+    "play": "Pause",
+    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
+    "scrub": "0",
+    "scrubText": "Step 1 of 12: Your browser writes a request",
+    "scrubMax": "98.75",
+    "cut": "false",
+    "lose": "o:false o:false null:true o:false o:false o:false",
+    "txt": "Hi"
+   },
+   "svg": {
+    "prof": "b97cad56b3653504ab414c5bc8f28f31addc73634701969250da1b822b42060b",
+    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
+    "sTra": "e9982d04db7e60b73ae669ca88f2f27f0cf7031f95c653afa35225763a95cb24",
+    "sNet": "887072a010b626f5f35bcf6cf980199f573cc67454696c4e27493ab71af0ce5f",
+    "sLin": "9e61335c610aa478f079c506b074c87d811f2a1cd616e82195c3333c6c931176",
+    "sPhy": "1c9892c5bda5da7fc898d97283af5f5fc27c3c347fff9b8814c205e2700359f4"
+   },
+   "canvases": {
+    "cv": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 30,
+     "hash": "e1edb39b931d78214c01ff4f94d71cedf4eade0db09c6f4d0b2e71a7e43ce71d"
+    }
+   }
+  },
+  {
+   "label": "44:frames",
+   "text": {
+    "dat": "HTTP request: GET / from example.com",
+    "cnt": "1 of 12",
+    "rttl": "One round trip: 120 ms",
+    "oTra": "Six packets set off.",
+    "oNet": "You → A → D → Site. Total cost 10. The packets went around the damage.",
+    "oLin": "The laptop sends a frame to the switch.",
+    "speed": "1×"
+   },
+   "attrs": {
+    "hero": "",
+    "caption": "0",
+    "play": "Pause",
+    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
+    "scrub": "0",
+    "scrubText": "Step 1 of 12: Your browser writes a request",
+    "scrubMax": "98.75",
+    "cut": "false",
+    "lose": "o:false o:false null:true o:false o:false o:false",
+    "txt": "Hi"
+   },
+   "svg": {
+    "prof": "b97cad56b3653504ab414c5bc8f28f31addc73634701969250da1b822b42060b",
+    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
+    "sTra": "e9982d04db7e60b73ae669ca88f2f27f0cf7031f95c653afa35225763a95cb24",
+    "sNet": "0dda5d0cf1ca8b0deb3db00de2dec6d21e60b1da594060d34db020f5eb07a38e",
+    "sLin": "9e61335c610aa478f079c506b074c87d811f2a1cd616e82195c3333c6c931176",
+    "sPhy": "1c9892c5bda5da7fc898d97283af5f5fc27c3c347fff9b8814c205e2700359f4"
+   },
+   "canvases": {
+    "cv": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 30,
+     "hash": "943dc743b063992fc36bb16097a481b19b7a936df4f06dba7c81a6654658004c"
+    }
+   }
+  },
+  {
+   "label": "45:click",
    "text": {
     "dat": "HTTP request: GET / from example.com",
     "cnt": "1 of 12",
@@ -1805,11 +2153,15 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
   {
-   "label": "42:frames",
+   "label": "46:frames",
    "text": {
     "dat": "HTTP request: GET / from example.com",
     "cnt": "1 of 12",
@@ -1835,7 +2187,7 @@
     "prof": "b97cad56b3653504ab414c5bc8f28f31addc73634701969250da1b822b42060b",
     "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
     "sTra": "e9982d04db7e60b73ae669ca88f2f27f0cf7031f95c653afa35225763a95cb24",
-    "sNet": "ca690f165cd89c816565006bd8997f98e1fa3b2b656ee5bfa989d30690dacd92",
+    "sNet": "3bf540608d2f6eada175ab9bcff737f6cea4330b1b2d560e01ee319d694e4c80",
     "sLin": "9e61335c610aa478f079c506b074c87d811f2a1cd616e82195c3333c6c931176",
     "sPhy": "1c9892c5bda5da7fc898d97283af5f5fc27c3c347fff9b8814c205e2700359f4"
    },
@@ -1847,17 +2199,21 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 30,
+     "hash": "5b0e1ab0983c41b27b129156622fc7c6bafe7b7c0a70a3fcea4a3e3a464f661f"
     }
    }
   },
   {
-   "label": "43:click",
+   "label": "47:frames",
    "text": {
     "dat": "HTTP request: GET / from example.com",
     "cnt": "1 of 12",
     "rttl": "One round trip: 120 ms",
     "oTra": "Six packets set off.",
-    "oNet": "No route left. Routers drop the packets until a link is repaired.",
+    "oNet": "You → B → E → Site. Total cost 10. The packets went around the damage.",
     "oLin": "The laptop sends a frame to the switch.",
     "speed": "1×"
    },
@@ -1869,7 +2225,7 @@
     "scrub": "0",
     "scrubText": "Step 1 of 12: Your browser writes a request",
     "scrubMax": "98.75",
-    "cut": "true",
+    "cut": "false",
     "lose": "o:false o:false null:true o:false o:false o:false",
     "txt": "Hi"
    },
@@ -1877,7 +2233,7 @@
     "prof": "b97cad56b3653504ab414c5bc8f28f31addc73634701969250da1b822b42060b",
     "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
     "sTra": "e9982d04db7e60b73ae669ca88f2f27f0cf7031f95c653afa35225763a95cb24",
-    "sNet": "3a3ad30ccad6f1d43adb8d83291735c41f0e9be79c673a83b2017ee1deae77c0",
+    "sNet": "f27fea431d6d8ce3150fa84b5211aecd1e4ce9e57de892a6b4df3abd27ab46ff",
     "sLin": "9e61335c610aa478f079c506b074c87d811f2a1cd616e82195c3333c6c931176",
     "sPhy": "1c9892c5bda5da7fc898d97283af5f5fc27c3c347fff9b8814c205e2700359f4"
    },
@@ -1889,174 +2245,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-    }
-   }
-  },
-  {
-   "label": "44:frames",
-   "text": {
-    "dat": "HTTP request: GET / from example.com",
-    "cnt": "1 of 12",
-    "rttl": "One round trip: 120 ms",
-    "oTra": "Six packets set off.",
-    "oNet": "No route left. Routers drop the packets until a link is repaired.",
-    "oLin": "The laptop sends a frame to the switch.",
-    "speed": "1×"
-   },
-   "attrs": {
-    "hero": "",
-    "caption": "0",
-    "play": "Pause",
-    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
-    "scrub": "0",
-    "scrubText": "Step 1 of 12: Your browser writes a request",
-    "scrubMax": "98.75",
-    "cut": "true",
-    "lose": "o:false o:false null:true o:false o:false o:false",
-    "txt": "Hi"
-   },
-   "svg": {
-    "prof": "b97cad56b3653504ab414c5bc8f28f31addc73634701969250da1b822b42060b",
-    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
-    "sTra": "e9982d04db7e60b73ae669ca88f2f27f0cf7031f95c653afa35225763a95cb24",
-    "sNet": "3a3ad30ccad6f1d43adb8d83291735c41f0e9be79c673a83b2017ee1deae77c0",
-    "sLin": "9e61335c610aa478f079c506b074c87d811f2a1cd616e82195c3333c6c931176",
-    "sPhy": "1c9892c5bda5da7fc898d97283af5f5fc27c3c347fff9b8814c205e2700359f4"
-   },
-   "canvases": {
-    "cv": {
-     "calls": 0,
-     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
-    "off": {
-     "calls": 0,
-     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-    }
-   }
-  },
-  {
-   "label": "45:click",
-   "text": {
-    "dat": "HTTP request: GET / from example.com",
-    "cnt": "1 of 12",
-    "rttl": "One round trip: 120 ms",
-    "oTra": "Six packets set off.",
-    "oNet": "No route left. Routers drop the packets until a link is repaired.",
-    "oLin": "The laptop sends a frame to the switch.",
-    "speed": "1×"
-   },
-   "attrs": {
-    "hero": "",
-    "caption": "0",
-    "play": "Pause",
-    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
-    "scrub": "0",
-    "scrubText": "Step 1 of 12: Your browser writes a request",
-    "scrubMax": "98.75",
-    "cut": "true",
-    "lose": "o:false o:false null:true o:false o:false o:false",
-    "txt": "Hi"
-   },
-   "svg": {
-    "prof": "b97cad56b3653504ab414c5bc8f28f31addc73634701969250da1b822b42060b",
-    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
-    "sTra": "e9982d04db7e60b73ae669ca88f2f27f0cf7031f95c653afa35225763a95cb24",
-    "sNet": "3a3ad30ccad6f1d43adb8d83291735c41f0e9be79c673a83b2017ee1deae77c0",
-    "sLin": "9e61335c610aa478f079c506b074c87d811f2a1cd616e82195c3333c6c931176",
-    "sPhy": "1c9892c5bda5da7fc898d97283af5f5fc27c3c347fff9b8814c205e2700359f4"
-   },
-   "canvases": {
-    "cv": {
-     "calls": 0,
-     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-    },
-    "off": {
-     "calls": 0,
-     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-    }
-   }
-  },
-  {
-   "label": "46:frames",
-   "text": {
-    "dat": "HTTP request: GET / from example.com",
-    "cnt": "1 of 12",
-    "rttl": "One round trip: 120 ms",
-    "oTra": "Six packets set off.",
-    "oNet": "No route left. Routers drop the packets until a link is repaired.",
-    "oLin": "The laptop sends a frame to the switch.",
-    "speed": "1×"
-   },
-   "attrs": {
-    "hero": "",
-    "caption": "0",
-    "play": "Pause",
-    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
-    "scrub": "0",
-    "scrubText": "Step 1 of 12: Your browser writes a request",
-    "scrubMax": "98.75",
-    "cut": "true",
-    "lose": "o:false o:false null:true o:false o:false o:false",
-    "txt": "Hi"
-   },
-   "svg": {
-    "prof": "b97cad56b3653504ab414c5bc8f28f31addc73634701969250da1b822b42060b",
-    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
-    "sTra": "e9982d04db7e60b73ae669ca88f2f27f0cf7031f95c653afa35225763a95cb24",
-    "sNet": "3a3ad30ccad6f1d43adb8d83291735c41f0e9be79c673a83b2017ee1deae77c0",
-    "sLin": "9e61335c610aa478f079c506b074c87d811f2a1cd616e82195c3333c6c931176",
-    "sPhy": "1c9892c5bda5da7fc898d97283af5f5fc27c3c347fff9b8814c205e2700359f4"
-   },
-   "canvases": {
-    "cv": {
-     "calls": 0,
-     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-    },
-    "off": {
-     "calls": 0,
-     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-    }
-   }
-  },
-  {
-   "label": "47:click",
-   "text": {
-    "dat": "HTTP request: GET / from example.com",
-    "cnt": "1 of 12",
-    "rttl": "One round trip: 120 ms",
-    "oTra": "Six packets set off.",
-    "oNet": "No route left. Routers drop the packets until a link is repaired.",
-    "oLin": "The laptop sends a frame to the switch.",
-    "speed": "1×"
-   },
-   "attrs": {
-    "hero": "",
-    "caption": "0",
-    "play": "Pause",
-    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
-    "scrub": "0",
-    "scrubText": "Step 1 of 12: Your browser writes a request",
-    "scrubMax": "98.75",
-    "cut": "true",
-    "lose": "o:false o:false null:true o:false o:false o:false",
-    "txt": "Hi"
-   },
-   "svg": {
-    "prof": "b97cad56b3653504ab414c5bc8f28f31addc73634701969250da1b822b42060b",
-    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
-    "sTra": "e9982d04db7e60b73ae669ca88f2f27f0cf7031f95c653afa35225763a95cb24",
-    "sNet": "3a3ad30ccad6f1d43adb8d83291735c41f0e9be79c673a83b2017ee1deae77c0",
-    "sLin": "9e61335c610aa478f079c506b074c87d811f2a1cd616e82195c3333c6c931176",
-    "sPhy": "1c9892c5bda5da7fc898d97283af5f5fc27c3c347fff9b8814c205e2700359f4"
-   },
-   "canvases": {
-    "cv": {
-     "calls": 0,
-     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
-    },
-    "off": {
-     "calls": 0,
-     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    "frames": {
+     "calls": 30,
+     "hash": "112b6209426eb0ba45e19a76c96b1ad1f9d788bd52d57ad75dfcbe496f4cb1fa"
     }
    }
   },
@@ -2067,7 +2259,7 @@
     "cnt": "1 of 12",
     "rttl": "One round trip: 120 ms",
     "oTra": "Six packets set off.",
-    "oNet": "No route left. Routers drop the packets until a link is repaired.",
+    "oNet": "You → B → E → Site. Total cost 10. The packets went around the damage.",
     "oLin": "The laptop sends a frame to the switch.",
     "speed": "1×"
    },
@@ -2079,7 +2271,7 @@
     "scrub": "0",
     "scrubText": "Step 1 of 12: Your browser writes a request",
     "scrubMax": "98.75",
-    "cut": "true",
+    "cut": "false",
     "lose": "o:false o:false null:true o:false o:false o:false",
     "txt": "Hi"
    },
@@ -2087,7 +2279,7 @@
     "prof": "b97cad56b3653504ab414c5bc8f28f31addc73634701969250da1b822b42060b",
     "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
     "sTra": "e9982d04db7e60b73ae669ca88f2f27f0cf7031f95c653afa35225763a95cb24",
-    "sNet": "3a3ad30ccad6f1d43adb8d83291735c41f0e9be79c673a83b2017ee1deae77c0",
+    "sNet": "c16682fa7c21ac4a560df1f0735396ef54822f3c2553f6c03aec32f27ab2731f",
     "sLin": "9e61335c610aa478f079c506b074c87d811f2a1cd616e82195c3333c6c931176",
     "sPhy": "1c9892c5bda5da7fc898d97283af5f5fc27c3c347fff9b8814c205e2700359f4"
    },
@@ -2099,6 +2291,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 30,
+     "hash": "68ecd3e0b0f58e676f1d9cc287d5774871286b12cec8b1c65b3eb04ff829752c"
     }
    }
   },
@@ -2141,11 +2337,567 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
   {
-   "label": "50:click",
+   "label": "50:frames",
+   "text": {
+    "dat": "HTTP request: GET / from example.com",
+    "cnt": "1 of 12",
+    "rttl": "One round trip: 120 ms",
+    "oTra": "Six packets set off.",
+    "oNet": "No route left. Routers drop the packets until a link is repaired.",
+    "oLin": "The laptop sends a frame to the switch.",
+    "speed": "1×"
+   },
+   "attrs": {
+    "hero": "",
+    "caption": "0",
+    "play": "Pause",
+    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
+    "scrub": "0",
+    "scrubText": "Step 1 of 12: Your browser writes a request",
+    "scrubMax": "98.75",
+    "cut": "true",
+    "lose": "o:false o:false null:true o:false o:false o:false",
+    "txt": "Hi"
+   },
+   "svg": {
+    "prof": "b97cad56b3653504ab414c5bc8f28f31addc73634701969250da1b822b42060b",
+    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
+    "sTra": "e9982d04db7e60b73ae669ca88f2f27f0cf7031f95c653afa35225763a95cb24",
+    "sNet": "3a3ad30ccad6f1d43adb8d83291735c41f0e9be79c673a83b2017ee1deae77c0",
+    "sLin": "9e61335c610aa478f079c506b074c87d811f2a1cd616e82195c3333c6c931176",
+    "sPhy": "1c9892c5bda5da7fc898d97283af5f5fc27c3c347fff9b8814c205e2700359f4"
+   },
+   "canvases": {
+    "cv": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 30,
+     "hash": "6ca05f2d23906aa056058e3cf5e539208dc6544cc87c40a01873cdaf6da34a12"
+    }
+   }
+  },
+  {
+   "label": "51:frames",
+   "text": {
+    "dat": "HTTP request: GET / from example.com",
+    "cnt": "1 of 12",
+    "rttl": "One round trip: 120 ms",
+    "oTra": "Six packets set off.",
+    "oNet": "No route left. Routers drop the packets until a link is repaired.",
+    "oLin": "The laptop sends a frame to the switch.",
+    "speed": "1×"
+   },
+   "attrs": {
+    "hero": "",
+    "caption": "0",
+    "play": "Pause",
+    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
+    "scrub": "0",
+    "scrubText": "Step 1 of 12: Your browser writes a request",
+    "scrubMax": "98.75",
+    "cut": "true",
+    "lose": "o:false o:false null:true o:false o:false o:false",
+    "txt": "Hi"
+   },
+   "svg": {
+    "prof": "b97cad56b3653504ab414c5bc8f28f31addc73634701969250da1b822b42060b",
+    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
+    "sTra": "e9982d04db7e60b73ae669ca88f2f27f0cf7031f95c653afa35225763a95cb24",
+    "sNet": "3a3ad30ccad6f1d43adb8d83291735c41f0e9be79c673a83b2017ee1deae77c0",
+    "sLin": "9e61335c610aa478f079c506b074c87d811f2a1cd616e82195c3333c6c931176",
+    "sPhy": "1c9892c5bda5da7fc898d97283af5f5fc27c3c347fff9b8814c205e2700359f4"
+   },
+   "canvases": {
+    "cv": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 30,
+     "hash": "6ca05f2d23906aa056058e3cf5e539208dc6544cc87c40a01873cdaf6da34a12"
+    }
+   }
+  },
+  {
+   "label": "52:frames",
+   "text": {
+    "dat": "HTTP request: GET / from example.com",
+    "cnt": "1 of 12",
+    "rttl": "One round trip: 120 ms",
+    "oTra": "Six packets set off.",
+    "oNet": "No route left. Routers drop the packets until a link is repaired.",
+    "oLin": "The laptop sends a frame to the switch.",
+    "speed": "1×"
+   },
+   "attrs": {
+    "hero": "",
+    "caption": "0",
+    "play": "Pause",
+    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
+    "scrub": "0",
+    "scrubText": "Step 1 of 12: Your browser writes a request",
+    "scrubMax": "98.75",
+    "cut": "true",
+    "lose": "o:false o:false null:true o:false o:false o:false",
+    "txt": "Hi"
+   },
+   "svg": {
+    "prof": "b97cad56b3653504ab414c5bc8f28f31addc73634701969250da1b822b42060b",
+    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
+    "sTra": "e9982d04db7e60b73ae669ca88f2f27f0cf7031f95c653afa35225763a95cb24",
+    "sNet": "3a3ad30ccad6f1d43adb8d83291735c41f0e9be79c673a83b2017ee1deae77c0",
+    "sLin": "9e61335c610aa478f079c506b074c87d811f2a1cd616e82195c3333c6c931176",
+    "sPhy": "1c9892c5bda5da7fc898d97283af5f5fc27c3c347fff9b8814c205e2700359f4"
+   },
+   "canvases": {
+    "cv": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 30,
+     "hash": "6ca05f2d23906aa056058e3cf5e539208dc6544cc87c40a01873cdaf6da34a12"
+    }
+   }
+  },
+  {
+   "label": "53:click",
+   "text": {
+    "dat": "HTTP request: GET / from example.com",
+    "cnt": "1 of 12",
+    "rttl": "One round trip: 120 ms",
+    "oTra": "Six packets set off.",
+    "oNet": "No route left. Routers drop the packets until a link is repaired.",
+    "oLin": "The laptop sends a frame to the switch.",
+    "speed": "1×"
+   },
+   "attrs": {
+    "hero": "",
+    "caption": "0",
+    "play": "Pause",
+    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
+    "scrub": "0",
+    "scrubText": "Step 1 of 12: Your browser writes a request",
+    "scrubMax": "98.75",
+    "cut": "true",
+    "lose": "o:false o:false null:true o:false o:false o:false",
+    "txt": "Hi"
+   },
+   "svg": {
+    "prof": "b97cad56b3653504ab414c5bc8f28f31addc73634701969250da1b822b42060b",
+    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
+    "sTra": "e9982d04db7e60b73ae669ca88f2f27f0cf7031f95c653afa35225763a95cb24",
+    "sNet": "3a3ad30ccad6f1d43adb8d83291735c41f0e9be79c673a83b2017ee1deae77c0",
+    "sLin": "9e61335c610aa478f079c506b074c87d811f2a1cd616e82195c3333c6c931176",
+    "sPhy": "1c9892c5bda5da7fc898d97283af5f5fc27c3c347fff9b8814c205e2700359f4"
+   },
+   "canvases": {
+    "cv": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  },
+  {
+   "label": "54:frames",
+   "text": {
+    "dat": "HTTP request: GET / from example.com",
+    "cnt": "1 of 12",
+    "rttl": "One round trip: 120 ms",
+    "oTra": "Six packets set off.",
+    "oNet": "No route left. Routers drop the packets until a link is repaired.",
+    "oLin": "The laptop sends a frame to the switch.",
+    "speed": "1×"
+   },
+   "attrs": {
+    "hero": "",
+    "caption": "0",
+    "play": "Pause",
+    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
+    "scrub": "0",
+    "scrubText": "Step 1 of 12: Your browser writes a request",
+    "scrubMax": "98.75",
+    "cut": "true",
+    "lose": "o:false o:false null:true o:false o:false o:false",
+    "txt": "Hi"
+   },
+   "svg": {
+    "prof": "b97cad56b3653504ab414c5bc8f28f31addc73634701969250da1b822b42060b",
+    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
+    "sTra": "e9982d04db7e60b73ae669ca88f2f27f0cf7031f95c653afa35225763a95cb24",
+    "sNet": "3a3ad30ccad6f1d43adb8d83291735c41f0e9be79c673a83b2017ee1deae77c0",
+    "sLin": "9e61335c610aa478f079c506b074c87d811f2a1cd616e82195c3333c6c931176",
+    "sPhy": "1c9892c5bda5da7fc898d97283af5f5fc27c3c347fff9b8814c205e2700359f4"
+   },
+   "canvases": {
+    "cv": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 30,
+     "hash": "6ca05f2d23906aa056058e3cf5e539208dc6544cc87c40a01873cdaf6da34a12"
+    }
+   }
+  },
+  {
+   "label": "55:frames",
+   "text": {
+    "dat": "HTTP request: GET / from example.com",
+    "cnt": "1 of 12",
+    "rttl": "One round trip: 120 ms",
+    "oTra": "Six packets set off.",
+    "oNet": "No route left. Routers drop the packets until a link is repaired.",
+    "oLin": "The laptop sends a frame to the switch.",
+    "speed": "1×"
+   },
+   "attrs": {
+    "hero": "",
+    "caption": "0",
+    "play": "Pause",
+    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
+    "scrub": "0",
+    "scrubText": "Step 1 of 12: Your browser writes a request",
+    "scrubMax": "98.75",
+    "cut": "true",
+    "lose": "o:false o:false null:true o:false o:false o:false",
+    "txt": "Hi"
+   },
+   "svg": {
+    "prof": "b97cad56b3653504ab414c5bc8f28f31addc73634701969250da1b822b42060b",
+    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
+    "sTra": "e9982d04db7e60b73ae669ca88f2f27f0cf7031f95c653afa35225763a95cb24",
+    "sNet": "3a3ad30ccad6f1d43adb8d83291735c41f0e9be79c673a83b2017ee1deae77c0",
+    "sLin": "9e61335c610aa478f079c506b074c87d811f2a1cd616e82195c3333c6c931176",
+    "sPhy": "1c9892c5bda5da7fc898d97283af5f5fc27c3c347fff9b8814c205e2700359f4"
+   },
+   "canvases": {
+    "cv": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 30,
+     "hash": "6ca05f2d23906aa056058e3cf5e539208dc6544cc87c40a01873cdaf6da34a12"
+    }
+   }
+  },
+  {
+   "label": "56:frames",
+   "text": {
+    "dat": "HTTP request: GET / from example.com",
+    "cnt": "1 of 12",
+    "rttl": "One round trip: 120 ms",
+    "oTra": "Six packets set off.",
+    "oNet": "No route left. Routers drop the packets until a link is repaired.",
+    "oLin": "The laptop sends a frame to the switch.",
+    "speed": "1×"
+   },
+   "attrs": {
+    "hero": "",
+    "caption": "0",
+    "play": "Pause",
+    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
+    "scrub": "0",
+    "scrubText": "Step 1 of 12: Your browser writes a request",
+    "scrubMax": "98.75",
+    "cut": "true",
+    "lose": "o:false o:false null:true o:false o:false o:false",
+    "txt": "Hi"
+   },
+   "svg": {
+    "prof": "b97cad56b3653504ab414c5bc8f28f31addc73634701969250da1b822b42060b",
+    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
+    "sTra": "e9982d04db7e60b73ae669ca88f2f27f0cf7031f95c653afa35225763a95cb24",
+    "sNet": "3a3ad30ccad6f1d43adb8d83291735c41f0e9be79c673a83b2017ee1deae77c0",
+    "sLin": "9e61335c610aa478f079c506b074c87d811f2a1cd616e82195c3333c6c931176",
+    "sPhy": "1c9892c5bda5da7fc898d97283af5f5fc27c3c347fff9b8814c205e2700359f4"
+   },
+   "canvases": {
+    "cv": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 30,
+     "hash": "6ca05f2d23906aa056058e3cf5e539208dc6544cc87c40a01873cdaf6da34a12"
+    }
+   }
+  },
+  {
+   "label": "57:click",
+   "text": {
+    "dat": "HTTP request: GET / from example.com",
+    "cnt": "1 of 12",
+    "rttl": "One round trip: 120 ms",
+    "oTra": "Six packets set off.",
+    "oNet": "No route left. Routers drop the packets until a link is repaired.",
+    "oLin": "The laptop sends a frame to the switch.",
+    "speed": "1×"
+   },
+   "attrs": {
+    "hero": "",
+    "caption": "0",
+    "play": "Pause",
+    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
+    "scrub": "0",
+    "scrubText": "Step 1 of 12: Your browser writes a request",
+    "scrubMax": "98.75",
+    "cut": "true",
+    "lose": "o:false o:false null:true o:false o:false o:false",
+    "txt": "Hi"
+   },
+   "svg": {
+    "prof": "b97cad56b3653504ab414c5bc8f28f31addc73634701969250da1b822b42060b",
+    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
+    "sTra": "e9982d04db7e60b73ae669ca88f2f27f0cf7031f95c653afa35225763a95cb24",
+    "sNet": "3a3ad30ccad6f1d43adb8d83291735c41f0e9be79c673a83b2017ee1deae77c0",
+    "sLin": "9e61335c610aa478f079c506b074c87d811f2a1cd616e82195c3333c6c931176",
+    "sPhy": "1c9892c5bda5da7fc898d97283af5f5fc27c3c347fff9b8814c205e2700359f4"
+   },
+   "canvases": {
+    "cv": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  },
+  {
+   "label": "58:frames",
+   "text": {
+    "dat": "HTTP request: GET / from example.com",
+    "cnt": "1 of 12",
+    "rttl": "One round trip: 120 ms",
+    "oTra": "Six packets set off.",
+    "oNet": "No route left. Routers drop the packets until a link is repaired.",
+    "oLin": "The laptop sends a frame to the switch.",
+    "speed": "1×"
+   },
+   "attrs": {
+    "hero": "",
+    "caption": "0",
+    "play": "Pause",
+    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
+    "scrub": "0",
+    "scrubText": "Step 1 of 12: Your browser writes a request",
+    "scrubMax": "98.75",
+    "cut": "true",
+    "lose": "o:false o:false null:true o:false o:false o:false",
+    "txt": "Hi"
+   },
+   "svg": {
+    "prof": "b97cad56b3653504ab414c5bc8f28f31addc73634701969250da1b822b42060b",
+    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
+    "sTra": "e9982d04db7e60b73ae669ca88f2f27f0cf7031f95c653afa35225763a95cb24",
+    "sNet": "3a3ad30ccad6f1d43adb8d83291735c41f0e9be79c673a83b2017ee1deae77c0",
+    "sLin": "9e61335c610aa478f079c506b074c87d811f2a1cd616e82195c3333c6c931176",
+    "sPhy": "1c9892c5bda5da7fc898d97283af5f5fc27c3c347fff9b8814c205e2700359f4"
+   },
+   "canvases": {
+    "cv": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 30,
+     "hash": "6ca05f2d23906aa056058e3cf5e539208dc6544cc87c40a01873cdaf6da34a12"
+    }
+   }
+  },
+  {
+   "label": "59:frames",
+   "text": {
+    "dat": "HTTP request: GET / from example.com",
+    "cnt": "1 of 12",
+    "rttl": "One round trip: 120 ms",
+    "oTra": "Six packets set off.",
+    "oNet": "No route left. Routers drop the packets until a link is repaired.",
+    "oLin": "The laptop sends a frame to the switch.",
+    "speed": "1×"
+   },
+   "attrs": {
+    "hero": "",
+    "caption": "0",
+    "play": "Pause",
+    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
+    "scrub": "0",
+    "scrubText": "Step 1 of 12: Your browser writes a request",
+    "scrubMax": "98.75",
+    "cut": "true",
+    "lose": "o:false o:false null:true o:false o:false o:false",
+    "txt": "Hi"
+   },
+   "svg": {
+    "prof": "b97cad56b3653504ab414c5bc8f28f31addc73634701969250da1b822b42060b",
+    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
+    "sTra": "e9982d04db7e60b73ae669ca88f2f27f0cf7031f95c653afa35225763a95cb24",
+    "sNet": "3a3ad30ccad6f1d43adb8d83291735c41f0e9be79c673a83b2017ee1deae77c0",
+    "sLin": "9e61335c610aa478f079c506b074c87d811f2a1cd616e82195c3333c6c931176",
+    "sPhy": "1c9892c5bda5da7fc898d97283af5f5fc27c3c347fff9b8814c205e2700359f4"
+   },
+   "canvases": {
+    "cv": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 30,
+     "hash": "6ca05f2d23906aa056058e3cf5e539208dc6544cc87c40a01873cdaf6da34a12"
+    }
+   }
+  },
+  {
+   "label": "60:frames",
+   "text": {
+    "dat": "HTTP request: GET / from example.com",
+    "cnt": "1 of 12",
+    "rttl": "One round trip: 120 ms",
+    "oTra": "Six packets set off.",
+    "oNet": "No route left. Routers drop the packets until a link is repaired.",
+    "oLin": "The laptop sends a frame to the switch.",
+    "speed": "1×"
+   },
+   "attrs": {
+    "hero": "",
+    "caption": "0",
+    "play": "Pause",
+    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
+    "scrub": "0",
+    "scrubText": "Step 1 of 12: Your browser writes a request",
+    "scrubMax": "98.75",
+    "cut": "true",
+    "lose": "o:false o:false null:true o:false o:false o:false",
+    "txt": "Hi"
+   },
+   "svg": {
+    "prof": "b97cad56b3653504ab414c5bc8f28f31addc73634701969250da1b822b42060b",
+    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
+    "sTra": "e9982d04db7e60b73ae669ca88f2f27f0cf7031f95c653afa35225763a95cb24",
+    "sNet": "3a3ad30ccad6f1d43adb8d83291735c41f0e9be79c673a83b2017ee1deae77c0",
+    "sLin": "9e61335c610aa478f079c506b074c87d811f2a1cd616e82195c3333c6c931176",
+    "sPhy": "1c9892c5bda5da7fc898d97283af5f5fc27c3c347fff9b8814c205e2700359f4"
+   },
+   "canvases": {
+    "cv": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 30,
+     "hash": "6ca05f2d23906aa056058e3cf5e539208dc6544cc87c40a01873cdaf6da34a12"
+    }
+   }
+  },
+  {
+   "label": "61:click",
+   "text": {
+    "dat": "HTTP request: GET / from example.com",
+    "cnt": "1 of 12",
+    "rttl": "One round trip: 120 ms",
+    "oTra": "Six packets set off.",
+    "oNet": "No route left. Routers drop the packets until a link is repaired.",
+    "oLin": "The laptop sends a frame to the switch.",
+    "speed": "1×"
+   },
+   "attrs": {
+    "hero": "",
+    "caption": "0",
+    "play": "Pause",
+    "icon": "M2 1h5v16H2zM11 1h5v16h-5z",
+    "scrub": "0",
+    "scrubText": "Step 1 of 12: Your browser writes a request",
+    "scrubMax": "98.75",
+    "cut": "true",
+    "lose": "o:false o:false null:true o:false o:false o:false",
+    "txt": "Hi"
+   },
+   "svg": {
+    "prof": "b97cad56b3653504ab414c5bc8f28f31addc73634701969250da1b822b42060b",
+    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
+    "sTra": "e9982d04db7e60b73ae669ca88f2f27f0cf7031f95c653afa35225763a95cb24",
+    "sNet": "3a3ad30ccad6f1d43adb8d83291735c41f0e9be79c673a83b2017ee1deae77c0",
+    "sLin": "9e61335c610aa478f079c506b074c87d811f2a1cd616e82195c3333c6c931176",
+    "sPhy": "1c9892c5bda5da7fc898d97283af5f5fc27c3c347fff9b8814c205e2700359f4"
+   },
+   "canvases": {
+    "cv": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+   }
+  },
+  {
+   "label": "62:click",
    "text": {
     "dat": "HTTP request: GET / from example.com",
     "cnt": "1 of 12",
@@ -2183,11 +2935,15 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
   {
-   "label": "51:frames",
+   "label": "63:frames",
    "text": {
     "dat": "HTTP request: GET / from example.com",
     "cnt": "1 of 12",
@@ -2225,11 +2981,15 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 20,
+     "hash": "ba6cb44f9692693051416b414b1ca7f0c2c8251ed680ce7b9a56a2c5182147fd"
     }
    }
   },
   {
-   "label": "52:frames",
+   "label": "64:frames",
    "text": {
     "dat": "HTTP request: GET / from example.com",
     "cnt": "1 of 12",
@@ -2267,11 +3027,15 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 20,
+     "hash": "031b65563de051187abe8d07db6cdf93639dd74b2475ac07f9a20e867869f61f"
     }
    }
   },
   {
-   "label": "53:frames",
+   "label": "65:frames",
    "text": {
     "dat": "HTTP request: GET / from example.com",
     "cnt": "1 of 12",
@@ -2309,6 +3073,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 20,
+     "hash": "5e27974017256e84eea71b1ec28d53c336853149610235e28972de9e47708166"
     }
    }
   }

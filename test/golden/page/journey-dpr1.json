@@ -83,6 +83,10 @@
     "off": {
      "calls": 2,
      "hash": "13c1bb67173911ac258a45c95e46cc85dd3ebda7db67939f3ab75c04fff3bb52"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
@@ -120,11 +124,15 @@
    "canvases": {
     "cv": {
      "calls": 776,
-     "hash": "b2777f998efc2da04ca3a0719f896b7e15db54087b19ae264c84ddc353a58410"
+     "hash": "c3d363b6e8dbbd78b90511da7041aa6c049feb54a8b52d7e3c60106a27e7e7ff"
     },
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 50,
+     "hash": "c1bdd0a620c5b5d6eec3d0a60e184d51795d020e8f7e44ada216e49e0f12bae3"
     }
    }
   },
@@ -167,6 +175,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 50,
+     "hash": "c1bdd0a620c5b5d6eec3d0a60e184d51795d020e8f7e44ada216e49e0f12bae3"
     }
    }
   },
@@ -204,11 +216,15 @@
    "canvases": {
     "cv": {
      "calls": 2086,
-     "hash": "64a6ceaf3c4b77707be27ed63beb905054ed6e08662ec75146ed27b5d2bd4ec9"
+     "hash": "825d757a14766d22e542b3bef3de6e856e8c66f635123ae7360671d7f4e1c30c"
     },
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 50,
+     "hash": "ddf8de9ad71e1f3c1a5478f9720a2d53cb43a0248cea494f153d2deac77c0cde"
     }
    }
   },
@@ -246,11 +262,15 @@
    "canvases": {
     "cv": {
      "calls": 3840,
-     "hash": "dd981b1057b2907b2625b1a5cc86c527f0830fd6557331f420d1e90ec84e1f95"
+     "hash": "1f9be906e95e605b55f28d1edc488e4b17d95a5cb2b096a4f576e8388558d942"
     },
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 50,
+     "hash": "b2eba953be3a787ec1b4abddfd83c7b6bd869e4920d3e6f184de3197882ec2dd"
     }
    }
   },
@@ -293,6 +313,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 50,
+     "hash": "b2eba953be3a787ec1b4abddfd83c7b6bd869e4920d3e6f184de3197882ec2dd"
     }
    }
   },
@@ -330,11 +354,15 @@
    "canvases": {
     "cv": {
      "calls": 4166,
-     "hash": "9c9388f7e6cee4f4919c730014a753f83d107d54395fce5d6402b2f15e14058f"
+     "hash": "42771043e76ed88c2645e7bb7a569a29d0ebd40e3e059a749e9a088195f67cc7"
     },
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 50,
+     "hash": "0cb5f39ef77e1227dcc67ecd430c55f03cd2c41b53dfdcd878c5d301a01e3468"
     }
    }
   }

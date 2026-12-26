@@ -83,6 +83,10 @@
     "off": {
      "calls": 2,
      "hash": "5d2a1e78f29b9640c5ea537258d8c792d79e2f3a48d869a9352d54f9022a7951"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
@@ -125,6 +129,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 10,
+     "hash": "e41034043450147afc2b8c2820edb2fb194a23b35157908294fbad3a7cf16a23"
     }
    }
   },
@@ -167,6 +175,10 @@
     "off": {
      "calls": 65,
      "hash": "561edd01fb4b1e28dd9416c68d7e4fca0db0ed87cc3a2f11dd4969ce6c2c1748"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
@@ -209,6 +221,10 @@
     "off": {
      "calls": 130,
      "hash": "7c2bab9f674b5c5fc0b78c8c8b7109eaa7831dfaf5cb5ec2a48b1332fb053593"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
@@ -251,6 +267,10 @@
     "off": {
      "calls": 130,
      "hash": "7c2bab9f674b5c5fc0b78c8c8b7109eaa7831dfaf5cb5ec2a48b1332fb053593"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
@@ -293,11 +313,15 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
   {
-   "label": "6:frames",
+   "label": "6:hover",
    "text": {
     "dat": "TLS: Encrypted",
     "cnt": "11 of 12",
@@ -335,11 +359,61 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
   {
-   "label": "7:click",
+   "label": "7:frames",
+   "text": {
+    "dat": "TLS: Encrypted",
+    "cnt": "11 of 12",
+    "rttl": "One round trip: 120 ms",
+    "oTra": "Six packets set off.",
+    "oNet": "You → A → C → D → Site. Total cost 8.",
+    "oLin": "The laptop sends a frame to the switch.",
+    "speed": "1×"
+   },
+   "attrs": {
+    "hero": "",
+    "caption": "10",
+    "play": "Play",
+    "icon": "M2 0v18L17 9z",
+    "scrub": "70.15400000000001",
+    "scrubText": "Step 11 of 12: The server reads your request",
+    "scrubMax": "98.75",
+    "cut": "false",
+    "lose": "o:false o:false null:true o:false o:false o:false",
+    "txt": "Hi"
+   },
+   "svg": {
+    "prof": "720ce502fba9edfa2069bcc42781ad86e6e783cf28f97c72f4f90d8ed5f9dca8",
+    "bars": "9a9a10759377d054e545cead89825ae5f6243bc75ab0d95368b1d70973861526",
+    "sTra": "e9982d04db7e60b73ae669ca88f2f27f0cf7031f95c653afa35225763a95cb24",
+    "sNet": "40357ac67dbcd41002568d0ea9e20a299caeed3a3623239f89c90f10a9b7e502",
+    "sLin": "9e61335c610aa478f079c506b074c87d811f2a1cd616e82195c3333c6c931176",
+    "sPhy": "1c9892c5bda5da7fc898d97283af5f5fc27c3c347fff9b8814c205e2700359f4"
+   },
+   "canvases": {
+    "cv": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "off": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 20,
+     "hash": "28cf0007fbd7c9af702e522ee143bbd12d408f2586edecae81b156895f25d7b2"
+    }
+   }
+  },
+  {
+   "label": "8:click",
    "text": {
     "dat": "TLS: Encrypted",
     "cnt": "11 of 12",
@@ -377,11 +451,15 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
   {
-   "label": "8:frames",
+   "label": "9:frames",
    "text": {
     "dat": "HTTP request: GET / from example.com",
     "cnt": "11 of 12",
@@ -414,16 +492,20 @@
    "canvases": {
     "cv": {
      "calls": 1720,
-     "hash": "4f1e58bd3eb423c7bbbdbc33656c1248ff0943d4bb474e9564c18ad2154e279b"
+     "hash": "1e1a5fdd370c81efc6fe68198c699979eba35c46dc963bf31f5bcb9932da4de5"
     },
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 25,
+     "hash": "a9a00e9501f62b39959dba1c3de52709becff6adcdb272563a8c53f0597dae9d"
     }
    }
   },
   {
-   "label": "9:frames",
+   "label": "10:frames",
    "text": {
     "dat": "HTTP request: GET / from example.com",
     "cnt": "11 of 12",
@@ -461,11 +543,15 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 25,
+     "hash": "36cbb282d19b238f1ae95a8940822639cb19d70f60edc1b6db720d4b6a99a154"
     }
    }
   },
   {
-   "label": "10:frames",
+   "label": "11:frames",
    "text": {
     "dat": "HTTP request: GET / from example.com",
     "cnt": "11 of 12",
@@ -503,6 +589,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 10,
+     "hash": "2f883718ee6d08b36ef08544375439e7630fd4ee5df657320b9fe7c8b56dff38"
     }
    }
   }

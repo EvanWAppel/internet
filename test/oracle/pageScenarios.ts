@@ -91,6 +91,8 @@ export const pageScenarios: PageScenario[] = [
       { click: "#next" },
       { frames: 40 },
       { click: "#prev" }, // >1.5 s into the step: back to its start
+      { frames: 24 },
+      { click: "#prev" }, // 1.2 s into the step: still the previous step
       { frames: 5 },
       { click: "#prev" }, // early in the step: the previous one
       { frames: 5 },
@@ -130,6 +132,7 @@ export const pageScenarios: PageScenario[] = [
         { drag: [onRoute(REGIMES[r], 0.3, 0.9), onRoute(REGIMES[r], 0.32, 0.5)] },
         { drag: [onRoute(REGIMES[r], 0.55, 0.7), onRoute(REGIMES[r], 0.7, 0.9)] },
         { drag: [onRoute(REGIMES[r], 0.99, 0.2)] },
+        { hover: onRoute(REGIMES[r], 0.4, 0.5) }, // no button held: no seek
         { frames: 20 },
         { click: "#play" },
         ...run(60),
@@ -184,7 +187,7 @@ export const pageScenarios: PageScenario[] = [
   {
     id: "rtt",
     options: { width: REGIMES.desktop, visible: [] },
-    steps: ["5", "300", "155", "45"].map((value) => ({ input: "#rtt", value })),
+    steps: ["5", "300", "155", "45", "35", "30"].map((value) => ({ input: "#rtt", value })),
   },
   {
     id: "rtt-phone",
@@ -214,7 +217,7 @@ export const pageScenarios: PageScenario[] = [
           { frames: 10 },
           { click: `#sNet [data-e='${i}'] path` }, // restore
         ]).flat(),
-        ...repeat(6, [{ click: "#cut" }, { frames: 15 }]),
+        ...repeat(6, [{ click: "#cut" }, ...run(90, 30)]),
         { click: "#cut" }, // disabled once no route is left
         { click: "#fix" },
         ...run(60, 20),

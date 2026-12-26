@@ -83,6 +83,10 @@
     "off": {
      "calls": 2,
      "hash": "5d2a1e78f29b9640c5ea537258d8c792d79e2f3a48d869a9352d54f9022a7951"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
@@ -120,11 +124,15 @@
    "canvases": {
     "cv": {
      "calls": 251,
-     "hash": "40e11cf9eefe36c3136202b2b782428311a0a74d6e329989b2f663a716b30d05"
+     "hash": "f8e3e97814b58ebe4af794cebc01e2e5c62da96b507a6f7a24534023cd6eff19"
     },
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 25,
+     "hash": "d05e9d1627eefed7de96f91855173ab2ff89933e9c495eb1e26d97159791a7ad"
     }
    }
   },
@@ -167,6 +175,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 25,
+     "hash": "d05e9d1627eefed7de96f91855173ab2ff89933e9c495eb1e26d97159791a7ad"
     }
    }
   },
@@ -209,6 +221,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 25,
+     "hash": "d05e9d1627eefed7de96f91855173ab2ff89933e9c495eb1e26d97159791a7ad"
     }
    }
   },
@@ -251,6 +267,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 25,
+     "hash": "d05e9d1627eefed7de96f91855173ab2ff89933e9c495eb1e26d97159791a7ad"
     }
    }
   },
@@ -288,11 +308,15 @@
    "canvases": {
     "cv": {
      "calls": 23,
-     "hash": "782419104083410a75660f6056b3a7271f1a6c257595618b612c635008ff9363"
+     "hash": "e26516635e5db16d7989a115893550fcacce2c7e7adcc23b7b5e3ff8c9741382"
     },
     "off": {
      "calls": 2,
      "hash": "2eb07eaead13a4f76446a4169556ea5c0fd2fbe3801cbd57eb4f5279db599e5f"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
@@ -330,11 +354,15 @@
    "canvases": {
     "cv": {
      "calls": 525,
-     "hash": "84cb22b2762fd1968d1b57f61d67eb6e1ed6321a98fcdc2454d0f6325594c423"
+     "hash": "3645d4dabc4bb68410ec0b949eb7448a99fb26e7157749c3a3a0c1571222e34b"
     },
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 25,
+     "hash": "b192e06bd81c34baedb38b4d20fe4da72bcd1149882f26dee6ee61138d287ae1"
     }
    }
   },
@@ -372,11 +400,15 @@
    "canvases": {
     "cv": {
      "calls": 1561,
-     "hash": "a36ec5a4b5170b2b7cd251f8fbff5686eba0a40c6e34394218df7fb8111acb2e"
+     "hash": "379354fb1dfdbf6407736973f7a9714e967e35722e9c203e983e31cc813649d9"
     },
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 25,
+     "hash": "28672f803d0748187df56e55303bffc6b864a5d40e937a54f6f74fd4ed2845e9"
     }
    }
   },
@@ -414,11 +446,15 @@
    "canvases": {
     "cv": {
      "calls": 1940,
-     "hash": "692042afd415ab707a57479ab1e61fd25facf343efc405e5a8edcbdf3f792a27"
+     "hash": "7dfd051783fd2e17502641103c0dab65e41a4f6a87658a53b407d3731c7c3520"
     },
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 25,
+     "hash": "ee6ba06b561a9f7974a88bbba8e9bb5f305d94d78ccb4d9f536c8ce23ba9306c"
     }
    }
   },
@@ -461,6 +497,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 25,
+     "hash": "ee6ba06b561a9f7974a88bbba8e9bb5f305d94d78ccb4d9f536c8ce23ba9306c"
     }
    }
   },
@@ -503,6 +543,10 @@
     "off": {
      "calls": 2,
      "hash": "9fbf8dfda96ba2912ca27496851b17f208eaecb88f08f58352ffe94a467a81f7"
+    },
+    "frames": {
+     "calls": 0,
+     "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     }
    }
   },
@@ -545,6 +589,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 25,
+     "hash": "3c8f34346c792c62566ba658593289afb2caf411c51f99b04dd8e0b3ae2a812d"
     }
    }
   },
@@ -587,6 +635,10 @@
     "off": {
      "calls": 0,
      "hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "frames": {
+     "calls": 25,
+     "hash": "3c8f34346c792c62566ba658593289afb2caf411c51f99b04dd8e0b3ae2a812d"
     }
    }
   }
