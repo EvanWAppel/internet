@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>How the internet's layers work</title>
+<meta name="claude:search" content="An animated explainer of the internet's five layers: application, transport, network, link and physical. One web request is drawn as nested colour squares that gain a ring at each layer, break into bits on the wire and unwrap at the server, with play, step and speed controls and a route line to drag. Below are five interactive demos on round trips, packet loss, routing, switching and bits, plus an OSI model comparison. Flat yellow-to-ink colour fields, large type, in the spirit of Albers. Also known as a TCP/IP stack visualisation.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1533);--ink:light-dark(#1c1533,#fff);--app:#ffd23f;--tls:#ffa12e;--tra:#f4703a;--net:#c92743;--lin:#741d59;--phy:#1c1533;--m:max(16px,4vw,calc((100vw - 1440px)/2))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 "Familjen Grotesk","Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+h1,h2,h3,p,dl,dd{margin:0}h1,h2,h3{font-weight:600;text-wrap:balance}
+h1{font-size:clamp(42px,6.3vw,96px);line-height:.92;letter-spacing:-.045em}
+p{max-width:58ch;text-wrap:pretty}svg{display:block;width:100%;overflow:visible;font-family:inherit}
+button{font-family:inherit;font-size:17px;font-weight:600;line-height:1;color:inherit;height:48px;min-width:48px;padding:0 18px;border:0;border-radius:0;background:currentColor;cursor:pointer;display:inline-grid;place-items:center}
+button span{color:var(--on)}button:hover{opacity:.82}button:disabled{opacity:.35;cursor:default}
+button svg{width:18px;height:18px;fill:var(--on)}
+button.o{background:none;box-shadow:inset 0 0 0 2px currentColor}button.o span{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat;color:inherit;cursor:pointer;border-radius:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;background:currentColor;border-radius:0}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;background:currentColor;border:0;border-radius:0}
+
+/* hero */
+#hero{position:relative;color:#1c1533;--on:var(--app);padding:clamp(20px,3.2vw,48px) var(--m) clamp(20px,2.4vw,36px);min-height:min(100svh,1000px);display:grid;grid-template:"h s" auto "c s" 1fr "r r" auto/minmax(0,1fr) auto;column-gap:clamp(28px,5vw,88px);row-gap:clamp(20px,2.6vw,36px);transition:color .35s;background:var(--app);overflow:hidden}
+#hero.dk{color:#fff;--on:var(--phy)}
+#hero>*{position:relative}#cv{position:absolute;inset:0;width:100%;height:100%}
+h1{grid-area:h}#sq{grid-area:s;width:min(45vw,62svh,640px);aspect-ratio:1;align-self:center;min-width:300px}
+#cap{grid-area:c;align-self:end;display:grid;gap:18px}
+.caps{display:grid;align-items:end}.caps>div{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .3s}.caps>.on{opacity:1;visibility:visible}
+.caps h2{font-size:clamp(24px,2.3vw,34px);line-height:1.05;letter-spacing:-.02em;margin-bottom:10px}.caps p{max-width:46ch}
+#dat{display:none;font-weight:600;font-size:16px;min-height:2.9em}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#cnt{margin-left:12px;font-weight:600}
+#route{grid-area:r}#prof{cursor:pointer;touch-action:pan-y}
+#scrub{position:absolute;opacity:0;pointer-events:none;height:1px;bottom:0}#route:has(#scrub:focus-visible){outline:3px solid currentColor;outline-offset:6px}
+
+/* layers */
+.lay{background:var(--c);color:var(--f);--on:var(--c);padding:clamp(28px,4vw,64px) var(--m) clamp(48px,6vw,96px);display:grid;gap:clamp(28px,4vw,56px)}
+.lay h2{font-size:clamp(52px,15vw,232px);line-height:.8;letter-spacing:-.06em;margin-left:-.05em;padding-bottom:.12em}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(28px,5vw,88px)}
+.lead{font-size:clamp(26px,3vw,44px);line-height:1.04;letter-spacing:-.025em;font-weight:600;max-width:20ch;text-wrap:balance}
+.demo{display:grid;gap:20px;border-top:2px solid;padding-top:18px}
+.demo h3{font-size:clamp(20px,1.7vw,24px);letter-spacing:-.01em;line-height:1.15}
+.out{font-size:clamp(19px,1.7vw,24px);line-height:1.25;font-weight:600;min-height:2.5em;max-width:44ch;letter-spacing:-.01em}
+.notes{align-items:start}.notes dt{font-weight:700;margin-bottom:4px}
+.big{font-size:clamp(56px,9.5vw,144px);line-height:.8;letter-spacing:-.055em;font-weight:600}.big small{font-size:.28em;letter-spacing:-.02em;margin-left:.2em}
+.rt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px 24px}.rt>b{align-self:end}.rt .bar{grid-column:1/-1}
+.bar{display:flex;height:clamp(64px,8vw,112px)}.bar i{font-style:normal;font-weight:600;padding:8px 0 0 10px;overflow:hidden;white-space:nowrap}
+#txt{font-family:inherit;font-size:clamp(96px,17vw,260px);font-weight:600;line-height:1;letter-spacing:-.05em;width:100%;height:1.1em;margin-left:-.04em;border:0;border-radius:0;padding:0;background:none;color:var(--app);outline-offset:0;caret-color:#fff}
+.end{padding:clamp(48px,7vw,112px) 0 0;display:grid;gap:clamp(24px,3vw,44px)}.end>*{margin-inline:var(--m)}
+.end h2{font-size:clamp(40px,6.3vw,96px);line-height:.92;letter-spacing:-.045em}
+#frame{margin:0;display:flex;height:clamp(200px,28vw,400px);color:#1c1533}#frame div:last-child{padding:16px var(--m) 16px 20px;display:grid;align-content:end}
+.key{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.key div{border-top:14px solid var(--c);padding-top:10px}.key b{display:block;font-size:clamp(32px,4vw,60px);line-height:1;letter-spacing:-.04em;font-weight:600}
+#osi{margin:0;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+#osi .l{background:var(--c);color:var(--f);padding:14px 20px 16px var(--m);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 24px;align-content:start}
+#osi .l b{font-size:clamp(24px,3vw,44px);line-height:1;letter-spacing:-.035em;font-weight:600}
+#osi .r{background:color-mix(in srgb,var(--c) 82%,#000);color:#fff;border-bottom:1px solid #ffffff55;padding:14px 16px;min-height:84px;display:flex;gap:14px;font-weight:600;font-size:18px}
+#osi .r.d{background:color-mix(in srgb,var(--c) 78%,#fff);color:#1c1533;border-color:#1c153344}
+.fine{font-size:16px;padding-bottom:clamp(40px,6vw,88px)}a{color:inherit;text-underline-offset:3px}
+@media(max-width:860px){body{font-size:17px}#hero{min-height:0;grid-template:"h" "s" "r" "c"/minmax(0,1fr);row-gap:18px}#sq{width:100%;max-width:min(560px,56svh);justify-self:center}#dat{display:block}.two{grid-template-columns:minmax(0,1fr)}.caps{align-items:start}#cap{gap:14px}#cap .ctl{order:-1}}
+@media(max-width:600px){.bar i{font-size:15px;padding-left:6px}.key{grid-template-columns:repeat(2,minmax(0,1fr))}#osi .l{grid-template-columns:minmax(0,1fr);font-size:15px;padding-right:12px}#osi .r{font-size:15px;gap:8px;padding:14px 10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<section id="hero"><canvas id="cv" role="img" aria-label="Your request as nested colour squares. Each layer adds a ring around it. On the wire the squares break into bits, and at the server the rings come off again."></canvas>
+<h1>Every click is wrapped four times</h1>
+<div id="sq"></div>
+<div id="cap"><div class="caps" id="caps"></div><p id="dat"></p>
+<div class="ctl"><button id="prev" aria-label="Previous step"><svg viewBox="0 0 18 18"><path d="M2 1h3v16H2zM17 1v16L6 9z"/></svg></button><button id="play" aria-label="Pause"><svg viewBox="0 0 18 18"><path id="pi"/></svg></button><button id="next" aria-label="Next step"><svg viewBox="0 0 18 18"><path d="M13 1h3v16h-3zM1 1v16l11-8z"/></svg></button><button id="speed" class="o" aria-label="Playback speed"><span>1×</span></button><span id="cnt"></span></div></div>
+<div id="route"><svg id="prof" aria-hidden="true"></svg><input id="scrub" type="range" min="0" step="0.1" value="0" aria-label="Position in the journey"></div>
+</section>
+<main>
+<section class="lay" style="--c:var(--app);--f:var(--phy)"><h2>Application</h2>
+<div class="two"><p class="lead">Programs agree on what to say.</p><p>This is the layer you touch. Your browser and the server speak HTTP. Mail apps speak SMTP and IMAP. None of them know or care how the bytes get there.</p></div>
+<div class="demo"><h3>Waiting is mostly round trips. Drag the server further away.</h3><label for="rtt" id="rttl" style="font-weight:600"></label><input id="rtt" type="range" min="5" max="300" step="5" value="120"><div id="bars" style="display:grid;gap:28px"></div></div>
+<dl class="two notes"><div><dt>DNS finds the address</dt><dd>It turns example.com into a number such as 198.51.100.20, because the layers below only deal in numbers.</dd></div><div><dt>TLS keeps it private</dt><dd>It proves the server's identity, then encrypts. Everyone along the way can carry the message, but not read it.</dd></div></dl></section>
+
+<section class="lay" id="tra" style="--c:var(--tra);--f:var(--phy)"><h2>Transport</h2>
+<div class="two"><p class="lead">A reliable conversation on an unreliable road.</p><p>The network below may lose, delay or reorder anything. TCP numbers every byte, the receiver confirms what arrived, and the sender repeats whatever goes missing.</p></div>
+<div class="demo"><h3>Choose a packet to lose.</h3><div class="ctl" id="lose"></div><svg id="sTra" role="img" aria-label="TCP resends the lost packet and holds later ones until it arrives. UDP carries on without it."></svg><p class="out" id="oTra"></p></div>
+<dl class="two notes"><div><dt>Ports pick the program</dt><dd>One machine runs many conversations. Port 443 means the secure web server, and a temporary port marks your browser's side.</dd></div><div><dt>TCP also watches its speed</dt><dd>Loss usually means a crowded road, so it slows down and then probes for more room.</dd></div></dl></section>
+
+<section class="lay" id="net" style="--c:var(--net);--f:#fff"><h2>Network</h2>
+<div class="two"><p class="lead">Every router picks only the next hop.</p><p>IP gives each machine an address that works across the world. No router knows the whole journey. Each compares the destination with its table, chooses the most specific match, and passes the packet on.</p></div>
+<div class="demo"><h3>Tap a line to cut it. Lower numbers are cheaper links.</h3><svg id="sNet" role="group" aria-label="Map of routers between you and a site"></svg><p class="out" id="oNet" aria-live="polite"></p><div class="ctl"><button id="cut"><span>Cut the route</span></button><button id="fix" class="o"><span>Repair all</span></button></div></div>
+<dl class="two notes"><div><dt>A network of networks</dt><dd>Tens of thousands of separately run networks use BGP to tell each other which addresses they can reach. Business deals shape those routes as much as distance does.</dd></div><div><dt>Lost packets don't circle forever</dt><dd>Every router subtracts one from the packet's time to live (TTL). At zero, it is thrown away.</dd></div></dl></section>
+
+<section class="lay" id="lin" style="--c:var(--lin);--f:#fff"><h2>Link</h2>
+<div class="two"><p class="lead">To the next machine, and no further.</p><p>Ethernet and Wi-Fi carry a frame across a single hop. It is addressed to a hardware (MAC) address nearby, and it is thrown away and rebuilt at every router.</p></div>
+<div class="demo"><h3>Send a frame. The first time, the switch doesn't know the port, so it tries them all.</h3><div class="ctl" id="devs"></div><svg id="sLin" role="img" aria-label="A switch joining a laptop, phone, television and printer"></svg><p class="out" id="oLin" aria-live="polite"></p></div>
+<dl class="two notes"><div><dt>Two addresses, two jobs</dt><dd>The IP address names the final destination. The MAC address names whoever is next. ARP, or Neighbor Discovery on IPv6, finds the MAC address for a local IP address.</dd></div><div><dt>Damage is caught here first</dt><dd>A checksum on every frame exposes flipped bits, and a bad frame is dropped.</dd></div></dl></section>
+
+<section class="lay" id="phy" style="--c:var(--phy);--f:#fff"><h2>Physical</h2>
+<div class="two"><p class="lead">Ones and zeros become something real.</p><p>At the bottom there are no messages, only voltage on copper, light in glass, or radio through air. This layer decides what a one looks like and how fast they can follow each other.</p></div>
+<div class="demo"><label for="txt"><h3>Type up to three letters and see them on the wire.</h3></label><input id="txt" maxlength="3" value="Hi" autocomplete="off" spellcheck="false"><svg id="sPhy" role="img" aria-label="The same bits drawn as voltage, light pulses and a radio wave"></svg><p>Simplified to one bit per beat. Real links pack several bits into each one.</p></div>
+<dl class="two notes"><div><dt>Distance has a hard floor</dt><dd>Light in ordinary glass fiber covers about 200,000 km a second. The 5,600 km from New York to London takes at least 28 ms each way, however fast the equipment is.</dd></div><div><dt>Oceans are crossed by cable</dt><dd>Nearly all traffic between continents runs through fiber on the seabed, not satellites.</dd></div></dl></section>
+
+<section class="end"><h2>All that wrapping weighs almost nothing</h2>
+<div id="frame" role="img" aria-label="A 1,518 byte frame drawn to scale: 80 bytes of labels and 1,438 bytes of your data"></div><div class="key" id="key"></div>
+<p class="fine" style="padding:0">A full-size Ethernet frame is 1,518 bytes, drawn here to scale. Uses IPv4 and TCP without options, and one TLS 1.3 record per packet. Large TLS records span several packets, so the real cost is often lower.</p></section>
+<section class="end"><h2>Five layers here, seven in the textbook</h2>
+<p>The OSI model splits the top layer into three. It's why engineers call a router "layer 3", but the internet was built on the simpler TCP/IP model.</p>
+<div id="osi"></div>
+<p class="fine">Read the standards: <a href="https://www.rfc-editor.org/rfc/rfc9110">HTTP</a>, <a href="https://www.rfc-editor.org/rfc/rfc8446">TLS 1.3</a>, <a href="https://www.rfc-editor.org/rfc/rfc9293">TCP</a>, <a href="https://www.rfc-editor.org/rfc/rfc9000">QUIC</a>, <a href="https://www.rfc-editor.org/rfc/rfc791">IPv4</a>, <a href="https://www.rfc-editor.org/rfc/rfc8200">IPv6</a> and <a href="https://www.rfc-editor.org/rfc/rfc1122">the layer model</a>.</p></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),K='#1c1533',Y='#ffd23f',A='#ffa12e',O='#f4703a',N='#c92743',P='#741d59',col=[Y,A,O,N,P,K],
+ clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,u)=>a+(b-a)*u,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const R=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`,Q=(x,y,s,f,o='')=>R(x-s/2,y-s/2,s,s,f,o);
+const T=(x,y,t,s=14,o='',f='currentColor')=>`<text x="${x}" y="${y}" font-size="${s}" font-weight="600" fill="${f}" ${o}>${t}</text>`,mid='text-anchor="middle"',endA='text-anchor="end"';
+// Runs fn(dt) each frame only while el is on screen
+const loop=(el,fn)=>{let on=false,last=0;const f=n=>{if(!on)return;fn(clamp((n-last)/1000,0,.05));last=n;requestAnimationFrame(f)};
+ const seen=new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v&&!on){on=true;last=performance.now();requestAnimationFrame(f)}else if(!v)on=false});seen.observe(el)};
+const sized=(el,fn)=>{const ro=new ResizeObserver(()=>fn(el.clientWidth));ro.observe(el);fn(el.clientWidth)};
+const box=(el,w,h)=>{el.setAttribute('viewBox',`0 0 ${w} ${h}`);el.style.height=h+'px'};
+
+/* ---------- the journey ----------
+ Waypoint: [station 0-3, layer 0-4, rings added (-1 = core fills the screen), is it a signal 0/1] */
+const steps=[
+['Your browser writes a request','You click a link. The browser composes a short HTTP message: please send me this page. It has already looked up the address and opened a connection.',[[0,0,-1,0],[0,0,0,0]]],
+['TLS seals it','Before the message leaves the browser, TLS encrypts it. From here until the server, nobody handling it can read what you asked for.',[[0,0,0,0],[0,0,1,0]]],
+['Transport adds a port and a number','TCP notes where these bytes belong in the conversation, so losses can be spotted. Port 443 says which program on the server should get them.',[[0,0,1,0],[0,1,2,0]]],
+['Network adds the destination','IP writes on the sender and the final destination. It also sets the time to live to 64, the most routers this packet may pass through.',[[0,1,2,0],[0,2,3,0]]],
+['Link names the next machine','The Wi-Fi frame is addressed only to your home router, not to the website. A checksum goes on the end to catch damage.',[[0,2,3,0],[0,3,4,0]]],
+['Physical breaks it into bits','Every one and zero becomes a change in a radio wave. All those labels are now just a pattern in the air.',[[0,3,4,0],[0,4,4,1],[1,4,4,1]]],
+['Your router opens the outer ring','It discards the Wi-Fi frame and reads the IP address. It also swaps your private address and port for its public ones (NAT), so the whole house can share one address.',[[1,4,4,1],[1,3,4,0],[1,2,3,0]]],
+['The next router does the same','A new frame and a new cable, but the same packet inside. The provider\'s router lowers the time to live and picks the next hop. Real trips often repeat this 10 to 20 times.',[[1,2,3,0],[1,3,4,0],[1,4,4,1],[2,4,4,1],[2,3,4,0],[2,2,3,0]]],
+['The last hop reaches the server','Another fresh frame, addressed to the server this time. The routers never looked at your message.',[[2,2,3,0],[2,3,4,0],[2,4,4,1],[3,4,4,1]]],
+['The server unwraps it','Link confirms the frame is undamaged. Network confirms the address is its own. Transport puts the bytes in order and confirms they arrived.',[[3,4,4,1],[3,3,4,0],[3,2,3,0],[3,1,2,0]]],
+['The server reads your request','TLS unlocks it, and the web server sees exactly what your browser wrote. Neither program had to know about anything below.',[[3,1,2,0],[3,0,1,0],[3,0,0,0]]],
+['The page comes back the same way','The reply is too big for one packet, so it is split into many. Each makes the trip on its own, and your laptop puts the page back together.',[[3,0,0,0],[3,0,1,0],[3,1,2,0],[3,2,3,0],[3,3,4,0],[3,4,4,1],[2,4,4,1],[2,3,4,0],[2,2,3,0],[2,3,4,0],[2,4,4,1],[1,4,4,1],[1,3,4,0],[1,2,3,0],[1,3,4,0],[1,4,4,1],[0,4,4,1],[0,3,4,0],[0,2,3,0],[0,1,2,0],[0,0,1,0],[0,0,0,0],[0,0,-1,0]]]
+].map(([name,text,path])=>{const seg=path.slice(1).map((p,i)=>{const q=path[i];return Math.abs(p[0]-q[0])*1.8+(p[1]!=q[1]||p[2]!=q[2])*1});
+ const len=seg.reduce((a,b)=>a+b,0),move=path.length>20?len*.8:Math.max(1.3,len*1.05);return{name,text,path,seg,len,move,dur:Math.max(6.5,move+3.5)}});
+let acc=0;steps.forEach(s=>{s.t0=acc;acc+=s.dur});const total=acc;$('scrub').max=total;
+$('caps').innerHTML=steps.map(s=>`<div><h2>${s.name}</h2><p>${s.text}</p></div>`).join('');
+const sm=v=>v*v*(3-2*v);
+const at=(s,u)=>{let d=clamp(u)*s.len;for(let i=0;i<s.seg.length;i++){if(d<=s.seg[i]||i==s.seg.length-1){const v=clamp(d/s.seg[i]),e=s.path.length>20?sm(v):v;return[...s.path[i].map((a,j)=>mix(a,s.path[i+1][j],e)),i+v]}d-=s.seg[i]}};
+let time=0,playing=!still,rate=1,shown=-1;
+const hero=$('hero'),cv=$('cv'),cx=cv.getContext('2d'),off=document.createElement('canvas'),ox=off.getContext('2d');let G=null;
+const fit=()=>{const h=hero.getBoundingClientRect(),q=$('sq').getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=h.width*d;cv.height=h.height*d;off.width=off.height=Math.ceil(q.width*d);
+ G={W:h.width,H:h.height,x:q.left-h.left,y:q.top-h.top,S:q.width,d,left:innerWidth>860?q.left-h.left-20:0}};
+const q=.775; // each square is this share of the one around it; the spare height sits 4:1 above, as the "header"
+const bitsH=[1,0,1,1,0,0,1,0,1,1,1,0,1,0,0,1,1,0,1,0,0,0,1,1,0,1,0,1,1,0];
+const rect=(d,x,y,S,far)=>{if(d<=0){const s=S*q**-d;return[x+(S-s)/2,y+S-.2*(S-s)-s,s]}const e=d**1.7,s=mix(S,far,e);return[x+(S-s)/2,mix(y+S,y+S+far/2,e)-s,s]};
+const font=(c,s)=>{c.font=`600 ${s}px "Familjen Grotesk","Helvetica Neue",Arial,sans-serif`;if('letterSpacing'in c)c.letterSpacing=(s>30?-.045*s:-.01*s)+'px'};
+// Draws the nested squares; info[i] = [name, detail, short detail]
+const nest=(c,w,x,y,S,far,info,big,sub,ta=1)=>{for(let i=Math.min(4,Math.floor(w)+1);i>=0;i--){const d=i-w,[X,Z,s]=rect(d,x,y,S,far);c.fillStyle=col[i];c.fillRect(X,Z,s,s);
+  const al=clamp(1-d*3.2)*(i?ta:1);if(al<=0)continue;c.globalAlpha=al;c.fillStyle=i>2?'#fff':K;c.textBaseline='middle';
+  if(i){const hz=.8*(1-q)*s,p=Math.max(9,s*.035),fs=clamp(hz*.36,13,30),my=Z+hz/2+1;font(c,fs);c.textAlign='left';c.fillText(info[i][0],X+p,my);const nw=c.measureText(info[i][0]).width;
+   const fd=clamp(hz*.2,13,17);font(c,fd);c.textAlign='right';const t=[info[i][1],info[i][2]].find(t=>c.measureText(t).width<s-2*p-nw-14);if(t)c.fillText(t,X+s-p,my+(fs-fd)*.18);
+   if(i==4&&s*.045>19){font(c,13);c.textAlign='left';c.fillText('Checksum',X+p,Z+s-s*.0225)}}
+  else{const e=clamp(w),p=s*.07;if(e<1){c.globalAlpha=al*(1-e);let f=s*.36;font(c,f);const m=c.measureText(big).width;if(m>s-2*p)font(c,f*=(s-2*p)/m);c.textAlign='left';c.textBaseline='alphabetic';c.fillText(big,X+p*.8,Z+s-p*1.2);font(c,Math.max(13,s*.055));c.fillText(sub,X+p,Z+p*1.7)}
+   if(e>0){c.globalAlpha=al*e;const n=8,g=s/n;for(let j=0;j<n*n;j++){const v=(j*7919+j*j*31)%11;if(v<5){c.fillStyle=v<2?O:A;c.fillRect(X+(j%n)*g,Z+Math.floor(j/n)*g,g+.5,g+.5)}}}}
+  c.globalAlpha=1}};
+const paint=(st,info,big,sub)=>{const{W,H,x,y,S,d,left}=G,[c,,w,sg]=st;cx.setTransform(d,0,0,d,0,0);cx.fillStyle=col[clamp(Math.floor(w)+2,1,5)];cx.fillRect(0,0,W,H);
+ const far=2.6*Math.max(W,H);if(sg<.01)return nest(cx,w,x,y,S,far,info,big,sub);
+ ox.setTransform(d,0,0,d,0,0);ox.clearRect(0,0,S,S);nest(ox,4,0,0,S,far,info,big,sub,clamp(1-sg*4));
+ // cut the square into strips, one per bit, and let them ride as a wave
+ const n=30,e=sm(sg),sw=S/n,a=left,b=W,pitch=(b-a)/n,roll=Math.floor(c*34),amp=S*.17*e,h=mix(S,S*.4,e);
+ for(let i=0;i<n;i++){const v=bitsH[((i-roll)%n+n)%n],X=mix(x+i*sw,a+i*pitch+(pitch-sw*.9)/2,e),Yy=y+(S-h)/2+(v?-1:1)*amp;cx.drawImage(off,i*sw*d,0,Math.max(1,sw*d),S*d,X,Yy,sw*mix(1.02,.9,e),h)}};
+/* route line */
+const names=['Your laptop','Home router','ISP router','Web server'],levels=['Application','Transport','Network','Link','Physical'];
+const fwd=[[0,0],[0,4],[1,4],[1,2],[1,4],[2,4],[2,2],[2,4],[3,4],[3,0]];let pw=0;
+const px=c=>mix(pw<700?112:pw*.13,pw<700?pw-34:pw-60,c/3),rh=()=>pw<700?21:24,py=l=>30+l*rh();
+const prof=(st,i,u)=>{const n=pw<700,gap=n?5:9,back=i==11,[c,l]=st,H=30+4*rh()+12;let s='';
+ levels.forEach((t,j)=>s+=`<path d="M${n?82:px(0)-40} ${py(j)}H${pw}" stroke="currentColor" opacity=".28"/>`+T(0,py(j)+5,t,n?13:15,Math.round(l)==j?'':'opacity=".72"'));
+ names.forEach((t,j)=>s+=T(j==3?pw:px(j),10,pw<520?t.split(' ')[j==1||j==2?0:1].replace(/^./,m=>m.toUpperCase()):t,n?13:15,(j==3?endA:mid)+(Math.abs(c-j)<.3?'':' opacity=".72"')));
+ // up and down strokes sit side by side so that they don't overprint
+ const sh=[-1,-1,-1,-1,1,1,-1,1,1,1],P2=[[0,0,0],[0,4,0],[1,4,-1],[1,2,-1],[1,2,1],[1,4,1],[2,4,-1],[2,2,-1],[2,2,1],[2,4,1],[3,4,0],[3,0,0]].map(([a,b,k])=>[px(a)+k*gap,py(b)]);
+ const D=P2.map((p,j)=>(j?'L':'M')+p).join('');s+=`<path d="${D}" fill="none" stroke="currentColor" stroke-width="2"/>`;
+ // position along the drawn line
+ const side=back?(c>=2?(c>2.001?1:0):0):0;const along=(c,l,phase)=>{const a=Math.floor(c+1e-6),f=c-a;if(l>3.99&&f>0){const x1=px(a)+(a?gap:0),x2=px(a+1)-(a+1<3?gap:0);return[mix(x1,x2,f),py(4)]}const k=a%3?phase:0;return[px(a)+k*gap,py(l)]};
+ const pos=(st)=>{const w=st[4],down=back?[8,9,13,14].some(z=>w>=z&&w<z+1)&&w%1>0:i==7?w<2:i==8;return along(st[0],st[1],back?(down?-1:1):(i==7&&w<2)||i==8?1:-1)};
+ const z=n?14:18,p=pos(st);
+ if(back&&u<1&&u>0)for(let j=4;j;j--){const a=pos(at(steps[11],Math.max(0,u-j*.022)));s+=Q(...a,z*.6,'currentColor')}
+ box($('prof'),pw,H);$('prof').innerHTML=s+Q(...p,z,'currentColor')};
+const now=()=>{const i=steps.findLastIndex(s=>time>=s.t0),s=steps[i],u=clamp((time-s.t0)/s.move);return[i,u,at(s,i==11?u:sm(u))]};
+const draw=()=>{if(!G||!pw)return;const[i,u,st]=now(),last=i==11,[c,,w,,wp]=st;let hop,lk;if(last){hop=wp>=12.5?2:wp>=7.5?1:0;lk=2-hop}else{hop=i<6?0:i==6?+(w<3.5):i==7?1+(c>1.5&&w<3.5):2;lk=i<7?0:i==7?1:2}
+ const M=[['laptop','home router'],['home router','ISP router'],['ISP router','server']][lk],nat=last?hop==2:hop==0,me=nat?'192.168.1.23':'203.0.113.7',mp=nat?51514:40112,sv='198.51.100.20',ttl='TTL '+(64-hop);
+ const info=[,['TLS','Encrypted','Encrypted'],['Transport',last?`Port 443 to ${mp}`:`Port ${mp} to 443`,'Port '+(last?mp:443)],['Network',last?`${sv} to ${me}, ${ttl}`:`${me} to ${sv}, ${ttl}`,ttl],['Link','To the '+(last?M[0]:M[1]),'To '+(last?M[0]:M[1])]];
+ paint(st,info,last?'200 OK':'GET /',last?'HTTP response':'HTTP request');prof(st,i,u);
+ hero.classList.toggle('dk',w>1.45);
+ const top=clamp(Math.round(w),0,4),dt=w<.5?(last?'HTTP response: 200 OK':'HTTP request: GET / from example.com'):`${info[top][0]}: ${info[top][1]}`;if($('dat').textContent!=dt)$('dat').textContent=dt;
+ if(i!=shown){shown=i;[...$('caps').children].forEach((e,j)=>e.className=j==i?'on':'');$('cnt').textContent=`${i+1} of 12`}
+ $('scrub').value=time;$('scrub').setAttribute('aria-valuetext',`Step ${i+1} of 12: ${steps[i].name}`)};
+const label=()=>{const e=time>=total;$('play').setAttribute('aria-label',playing?'Pause':e?'Replay':'Play');$('pi').setAttribute('d',playing?'M2 1h5v16H2zM11 1h5v16h-5z':'M2 0v18L17 9z')};
+const seek=t=>{time=clamp(t,0,total);label();draw()};
+const go=d=>{const i=now()[0],n=clamp(i+d,0,11),t=d<0&&playing&&time-steps[i].t0>1.5?steps[i].t0:steps[n].t0;seek(t+(playing?0:still?steps[n].move:.001));if(!playing&&!still){playing=true;label()}};
+$('play').onclick=()=>{if(time>=total)time=0;playing=!playing;label();draw()};$('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);
+$('speed').onclick=()=>{rate=rate==1?2:rate==2?.5:1;$('speed').firstChild.textContent=(rate==.5?'½':rate)+'×'};
+$('scrub').oninput=e=>{playing=false;seek(+e.target.value)};
+// drag along the route line
+const spots=[];steps.slice(0,11).forEach(s=>{for(let u=0;u<=1;u+=.04)spots.push([s.t0+u*s.move,...at(s,sm(u))])});
+const drag=e=>{const b=$('prof').getBoundingClientRect(),X=e.clientX-b.left,Z=e.clientY-b.top;let m=1e9,t=0;for(const[k,c,l]of spots){const v=Math.hypot(px(c)-X,py(l)-Z);if(v<m-.5){m=v;t=k}}playing=false;seek(t)};
+$('prof').onpointerdown=e=>{$('prof').setPointerCapture(e.pointerId);drag(e)};$('prof').onpointermove=e=>{if(e.buttons)drag(e)};
+const heroRO=new ResizeObserver(()=>{pw=$('prof').clientWidth;fit();draw()});heroRO.observe(hero);heroRO.observe($('sq'));
+if(still)time=steps[3].t0+steps[3].move;label();document.fonts&&document.fonts.load('600 20px "Familjen Grotesk"').then(()=>draw(),()=>{});
+loop(hero,dt=>{if(!playing)return;time+=dt*rate;if(time>=total){time=total;playing=false;label()}draw()});
+
+/* ---------- application: round trips ---------- */
+const bars=()=>{const r=+$('rtt').value,W=$('bars').clientWidth;$('rttl').textContent=`One round trip: ${r} ms`;
+ $('bars').innerHTML=[['HTTP/2 over TCP',[['DNS',20,'#fff'],['TCP',r,O],['TLS',r,A],['Page',r,K]]],['HTTP/3 over QUIC, which connects and encrypts in one trip',[['DNS',20,'#fff'],['QUIC',r,O],['Page',r,K]]]].map(([n,p])=>{const t=p.reduce((a,b)=>a+b[1],0);return`<div class="rt"><b>${n}</b><span class="big">${t}<small>ms</small></span><div class="bar">${p.map(([l,v,c])=>`<i style="width:${v/920*100}%;background:${c};color:${c==K?Y:K}">${v/920*W>45?l:''}</i>`).join('')}</div></div>`}).join('')+'<p>White is a 20 ms DNS lookup to a nearby resolver. Assumes TLS 1.3 and an instant server.</p>'};
+$('rtt').oninput=bars;sized($('bars'),bars);
+
+/* ---------- transport: loss ---------- */
+let lost=3,tt=0,tw=0;
+$('lose').innerHTML=[1,2,3,4,5,6].map(i=>`<button data-i="${i}" aria-label="Lose packet ${i}"><span>${i}</span></button>`).join('');
+const pl=()=>[...$('lose').children].forEach(b=>{b.classList.toggle('o',b.dataset.i!=lost);b.setAttribute('aria-pressed',b.dataset.i==lost)});
+$('lose').onclick=e=>{const b=e.target.closest('button');if(b){lost=+b.dataset.i;tt=still?11:0;pl();dTra()}};
+const dTra=()=>{if(!tw)return;const nar=tw<700,z=nar?30:60,sl=nar?34:64,lh=nar?150:200,x0=z/2,sx=tw-6*sl+sl/2,xe=tw-z/2,gap=.55,fly=2.4,re=lost*gap+fly+2.2,back=re+fly;let s='';
+ ['TCP','UDP'].forEach((n,k)=>{const tcp=!k,y=k*lh,Z=y+26+z/2+6,S=Z+z/2+sl/2+14,num=(x,yy,i,f,c=K,o='')=>`<g ${o}>${Q(x,yy,z,f)}${T(x,yy+z*.17,i,z*.5,mid,c)}</g>`;
+  s+=T(0,y+16,tcp?'TCP sends it again':'UDP carries on',nar?16:20)+`<path d="M0 ${Z}H${tw}" stroke="${K}" stroke-width="2"/>`+T(0,S+5,'Delivered to the app',nar?13:17);
+  for(let i=1;i<=6;i++){const t=tt-i*gap,L=i==lost;let arr=t>=fly&&!L;
+   if(t>0&&t<fly&&!(L&&t>fly*.5))s+=num(mix(x0,xe,t/fly),Z,i,Y);
+   if(L&&t>=fly*.5&&t<fly*.5+1.4){const v=(t-fly*.5)/1.4,X=mix(x0,xe,.5);for(let a=0;a<16;a++){const gx=a%4-1.5,gy=(a>>2)-1.5,k=1+v*2.4;s+=Q(X+gx*z/4*k,Z+gy*z/4*k,z/4*(1-v),Y)}}
+   if(L&&tcp){if(tt>re&&tt<back)s+=num(mix(x0,xe,(tt-re)/fly),Z,i,'#fff');if(tt>=back)arr=true}
+   const wait=tcp&&arr&&i>lost&&tt<back,X=sx+(i-1)*sl,g=z-3;
+   s+=arr&&!wait?num(X,S,i,L?'#fff':Y):Q(X,S,g,'none',`stroke="${K}" stroke-width="2" ${wait?'':'opacity=".35"'}`)+(wait?T(X,S+z*.17,i,z*.5,mid,K):'')}});
+ box($('sTra'),tw,lh*2);$('sTra').innerHTML=s;const m=tt<lost*gap+fly*.5?'Six packets set off.':tt<re?`Packet ${lost} is gone.${lost<6?' TCP holds the later ones back until it can fill the gap.':''}`:tt<back?`No confirmation came for ${lost}, so TCP sends it again.`:'TCP delivers everything, a little late. UDP is on time with a hole, which suits live calls and games.';if($('oTra').textContent!=m)$('oTra').textContent=m};
+sized($('sTra'),w=>{if(w!=tw){tw=w;dTra()}});pl();if(still){tt=11;dTra()}else loop($('sTra'),dt=>{tt+=dt;if(tt>14)tt=0;dTra()});
+
+/* ---------- network: routing ---------- */
+const V={You:[0,.5],A:[.25,.0],B:[.25,1],C:[.5,.5],D:[.75,0],E:[.75,1],Site:[1,.5]},
+ E=[['You','A',2],['You','B',3],['A','C',2],['B','C',2],['A','D',6],['B','E',5],['C','D',2],['C','E',3],['D','E',1],['D','Site',2],['E','Site',2]],dead=new Set();let nt=0,nw=0,route=[];
+const find=()=>{const d={You:0},pv={},U=new Set(Object.keys(V));while(U.size){let u=null;for(const v of U)if(d[v]!=null&&(u==null||d[v]<d[u]))u=v;if(u==null)break;U.delete(u);E.forEach(([a,b,c],i)=>{if(dead.has(i))return;const v=a==u?b:b==u?a:null;if(v&&(d[v]==null||d[u]+c<d[v])){d[v]=d[u]+c;pv[v]=u}})}
+ if(d.Site==null)return{r:[],c:0};const r=['Site'];while(r[0]!='You')r.unshift(pv[r[0]]);return{r,c:d.Site}};
+const ns=()=>nw<700?44:76,nh=()=>nw<700?300:460,vx=n=>ns()/2+V[n][0]*(nw-ns()),vy=n=>ns()/2+V[n][1]*(nh()-ns()),on=(a,b)=>{const i=route.indexOf(a),j=route.indexOf(b);return i>=0&&j>=0&&Math.abs(i-j)==1};
+const dNet=()=>{const f=find(),z=ns(),fs=nw<700?16:22;route=f.r;nt=0;let s='';
+ E.forEach(([a,b,c],i)=>{const x1=vx(a),y1=vy(a),x2=vx(b),y2=vy(b),X=(x1+x2)/2,Z=(y1+y2)/2,k=dead.has(i),o=on(a,b);
+  s+=`<g data-e="${i}" style="cursor:pointer"><path d="M${x1} ${y1}L${x2} ${y2}" stroke="${N}" stroke-width="34"/>`+(k?`<path d="M${x1} ${y1}L${mix(x1,x2,.36)} ${mix(y1,y2,.36)}M${mix(x1,x2,.64)} ${mix(y1,y2,.64)}L${x2} ${y2}" stroke="#fff" stroke-width="2" opacity=".5"/>`:`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${o?Y:'#fff'}" stroke-width="${o?(nw<700?8:12):2}"/>`)+Q(X,Z,fs*1.7,o&&!k?Y:N)+T(X,Z+fs*.33,k?'cut':c,fs,mid,o&&!k?K:'#fff')+'</g>'});
+ s+='<g id="np" pointer-events="none"></g>';for(const n in V){const e=n.length>1;s+=`<g pointer-events="none">${Q(vx(n),vy(n),z,e?'#fff':K)}${T(vx(n),vy(n)+z*.13,n,e?z*.34:z*.42,mid,e?K:'#fff')}</g>`}
+ box($('sNet'),nw,nh());$('sNet').innerHTML=s;
+ $('oNet').textContent=route.length?`${route.join(' → ')}. Total cost ${f.c}.`+(dead.size?' The packets went around the damage.':''):'No route left. Routers drop the packets until a link is repaired.';$('cut').disabled=!route.length};
+const toggle=i=>{dead.has(i)?dead.delete(i):dead.add(i);dNet()};
+$('sNet').onclick=e=>{const g=e.target.closest('[data-e]');if(g)toggle(+g.dataset.e)};
+$('cut').onclick=()=>{const c=E.map((e,i)=>i).filter(i=>on(E[i][0],E[i][1]));if(c.length)toggle(c[Math.floor(c.length/2)])};$('fix').onclick=()=>{dead.clear();dNet()};
+sized($('sNet'),w=>{if(w!=nw){nw=w;dNet()}});
+if(!still)loop($('sNet'),dt=>{nt+=dt*.8;const g=$('np'),n=route.length-1,z=ns()*.36;if(n<1){g.innerHTML='';return}let s='';for(let j=0;j<4;j++){const v=nt-j*.8;if(v<0)continue;const h=v%Math.max(n,3.2);if(h>=n)continue;const i=Math.floor(h),a=route[i],b=route[i+1],u=sm(h-i);s+=Q(mix(vx(a),vx(b),u),mix(vy(a),vy(b),u),z,O,`stroke="${K}" stroke-width="3"`)}g.innerHTML=s});
+
+/* ---------- link: switch ---------- */
+const D=['Phone','TV','Printer'],known=new Set();let tgt=0,lt=0,lw=0,flood=true;
+$('devs').innerHTML=D.map((d,i)=>`<button data-i="${i}"><span>${d}</span></button>`).join('')+'<button class="o" id="forget"><span>Make it forget</span></button>';
+const send=i=>{tgt=i;flood=!known.has(i);lt=still?5:0;if(still)known.add(i);dLin()};
+$('devs').onclick=e=>{const b=e.target.closest('[data-i]');if(b)send(+b.dataset.i)};$('forget').onclick=()=>{known.clear();lt=9;dLin();$('oLin').textContent='The table is empty again. The next frame will go to every port.'};
+const dLin=()=>{if(!lw)return;const n=lw<700,z=n?76:128,H=n?300:460,L=[z/2,H/2],S=[lw*.48,H/2],Dp=i=>[lw-z/2,z/2+i*(H-z)/2],f=n?16:24;let s='';
+ const ln=(a,b,o)=>`<path d="M${a}L${b}" stroke="#fff" stroke-width="2" opacity="${o}"/>`;s+=ln(L,S,1);D.forEach((d,i)=>s+=ln(S,Dp(i),known.has(i)?1:.4));
+ const fr=(a,b,u,c)=>Q(mix(a[0],b[0],sm(u)),mix(a[1],b[1],sm(u)),n?24:38,c);
+ if(lt<1)s+=fr(L,S,lt,Y);else if(lt<2)D.forEach((d,i)=>{if(flood||i==tgt)s+=fr(S,Dp(i),lt-1,Y)});else if(flood&&lt>2.6&&lt<3.6)s+=fr(Dp(tgt),S,lt-2.6,O);else if(flood&&lt>=3.6&&lt<4.6)s+=fr(S,L,lt-3.6,O);
+ if(flood&&lt>=3.6&&lt<9)known.add(tgt);
+ const node=([x,y],t,c,k,o='')=>`<g>${Q(x,y,z,c,o)}${T(x-z/2+(n?8:12),y+z/2-(n?10:14),t,f,'',k)}</g>`;
+ s+=node(L,'Laptop','#fff',K)+node(S,'Switch',K,'#fff');[0,1,2].forEach(i=>s+=R(S[0]-z/2+(n?8:12)+i*(n?21:35),S[1]-z/2+(n?8:12),n?17:28,n?17:28,known.has(i)?Y:'none',`stroke="${Y}" stroke-width="2"`));
+ D.forEach((d,i)=>{const got=lt>=2&&lt<9&&(flood||i==tgt),hit=got&&i==tgt;s+=node(Dp(i),d,hit?Y:P,hit?K:'#fff',hit?'':'stroke="#fff" stroke-width="2"')});
+ box($('sLin'),lw,H);$('sLin').innerHTML=s;if(lt>=9)return;const o=lt<1?'The laptop sends a frame to the switch.':flood?lt<2?'Port unknown, so the switch copies the frame to every port.':lt<3.6?`Only the ${D[tgt]} answers. The others ignore a frame that isn't theirs.`:`The reply taught the switch where the ${D[tgt]} is. Send again to see the difference.`:`The switch knows the port, so only the ${D[tgt]} gets it.`;if($('oLin').textContent!=o)$('oLin').textContent=o};
+sized($('sLin'),w=>{if(w!=lw){lw=w;dLin()}});if(still)send(0);else loop($('sLin'),dt=>{if(lt<5){lt+=dt*.8;dLin()}});
+
+/* ---------- physical: bits ---------- */
+let pt=0,bw=0;const bitsOf=()=>[...new TextEncoder().encode($('txt').value||' ')].slice(0,4).flatMap(v=>[...v.toString(2).padStart(8,'0')].map(Number));
+const dPhy=()=>{if(!bw)return;const b=bitsOf(),n=b.length,st=bw/n,h=still?-1:Math.floor(pt*5)%n,nar=bw<700,r=nar?64:110,g=nar?30:40,f=clamp(st*.55,12,40),y1=f+22,y2=y1+r+g,y3=y2+r+g,H=y3+r+g,lab=(y,t)=>T(0,y+r+(nar?20:26),t,nar?14:18);let s='',v='',w='';
+ b.forEach((x,i)=>{const X=i*st;if(i==h)s+=R(X,0,st,H-g+4,P);s+=T(X+st/2,f*.85,x,f,mid,x?Y:'#fff');if(i&&i%8==0)s+=`<path d="M${X} 0V${H-g+4}" stroke="#fff" opacity=".5"/>`;
+  v+=(i?'V':'M0 ')+(x?y1+4:y1+r-4)+'H'+(X+st);if(x)s+=R(X,y2,st+.5,r,O);
+  for(let j=0;j<=24;j++){const u=j/24;w+=(i||j?'L':'M')+(X+u*st).toFixed(1)+' '+(y3+r/2-(x?1:-1)*(r/2-6)*Math.sin(u*Math.PI*2)).toFixed(1)}});
+ s+=`<path d="${v}" fill="none" stroke="${Y}" stroke-width="${nar?5:8}" stroke-linejoin="miter"/><path d="M0 ${y2+r}H${bw}" stroke="${O}" stroke-width="2"/><path d="${w}" fill="none" stroke="#ff5470" stroke-width="${nar?4:7}" stroke-linejoin="round"/>`;
+ s+=lab(y1,'Copper: high or low voltage')+lab(y2,'Fiber: light on or off')+lab(y3,'Radio: the wave flips');box($('sPhy'),bw,H);$('sPhy').innerHTML=s};
+$('txt').addEventListener('input',()=>{pt=0;dPhy()});sized($('sPhy'),w=>{if(w!=bw){bw=w;dPhy()}});if(!still)loop($('sPhy'),dt=>{const a=Math.floor(pt*5);pt+=dt;if(Math.floor(pt*5)!=a)dPhy()});
+
+/* ---------- reference ---------- */
+const F=[['Link',18,P],['Network',20,N],['Transport',20,O],['TLS',22,A]];
+$('frame').innerHTML=F.map(([n,v,c])=>`<div style="flex:${v} 1 0;background:${c}"></div>`).join('')+`<div style="flex:1438 1 0;background:${Y}"><span class="big">1,438</span><b style="margin-top:14px">bytes of your data, about 95%</b></div>`;
+$('key').innerHTML=F.map(([n,v,c])=>`<div style="--c:${c}"><b>${v}</b>${n}</div>`).join('');
+const os=[['Application',Y,K,'Messages, addressed by name or URL. Handled by apps and servers.',['7 Application','6 Presentation','5 Session']],['Transport',O,K,'Segments and datagrams, addressed by port. Handled by the operating system.',['4 Transport']],['Network',N,'#fff','Packets, addressed by IP address. Handled by routers.',['3 Network']],['Link',P,'#fff','Frames, addressed by MAC address. Handled by switches and access points.',['2 Data link']],['Physical',K,'#fff','Bits, with no address. Carried by cables and antennas.',['1 Physical']]];
+$('osi').innerHTML=os.map(([n,c,f,t,o])=>`<div class="l" style="--c:${c};--f:${f};grid-row:span ${o.length}"><b>${n}</b><span>${t}</span></div>`+o.map(x=>`<div class="r ${f==K?'d':''}" style="--c:${c}"><span>${x[0]}</span><span>${x.slice(2)}</span></div>`).join('')).join('');
+}
+</script></body></html>
