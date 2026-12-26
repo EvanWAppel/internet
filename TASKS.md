@@ -13,11 +13,11 @@ before each merge to `main`. Target (proposed): live by Sunday 2026-12-27.
 - [x] T-R05 Fold in the G0 review: four width regimes, hide/show gating, rAF clock contract, `bitsOf` wording, `measureText` branch coverage, ResizeObserver rule, both `letterSpacing` branches, Permissions-Policy and `no-transform` guard, Evan merges
 
 ## G1 · Scaffold
-- [ ] T-S01 pnpm + Vite + strict TS (ES2023) + Vitest (jsdom) + Biome; scripts `dev build test lint typecheck check`
-- [ ] T-S02 prek hooks: Biome, tsc, Vitest
-- [ ] T-S03 `.gitignore` for `node_modules/`, `dist/`, `.wrangler/`; `project.toml` `[commands]` to pnpm, `language = "typescript"`
-- [ ] T-S04 Pin Node (`.node-version`, `engines`) and pnpm (`packageManager`); Vite `assetsInlineLimit: 0`
-- [ ] T-S05 GitHub Actions CI (lint, typecheck, test, build); required check on `main` after it first runs
+- [x] T-S01 pnpm + Vite + strict TS (ES2023) + Vitest (jsdom) + Biome; scripts `dev build test lint typecheck check`
+- [x] T-S02 prek hooks: Biome, tsc, Vitest
+- [x] T-S03 `.gitignore` for `node_modules/`, `dist/`, `.wrangler/`; `project.toml` `[commands]` to pnpm, `language = "typescript"`
+- [x] T-S04 Pin Node (`.node-version`, `engines`) and pnpm (`packageManager`); Vite `assetsInlineLimit: 0`
+- [~] T-S05 GitHub Actions CI (lint, typecheck, test, build); required check on `main` after it first runs (on PR #2)
 
 ## G2 · Oracle
 - [ ] T-O01 Page harness and boot contract shared by legacy and TS (stubs per PRD: RAF, clock, IntersectionObserver, ResizeObserver, layout in four width regimes, rAF timestamps from the stubbed clock, IntersectionObserver hide/show, `matchMedia`, recording 2D context incl. offscreen canvas, `fonts.load`, pointer capture)

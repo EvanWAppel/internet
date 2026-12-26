@@ -38,9 +38,12 @@ spend_cap = "n/a"
 done = []
 
 [meta]
+language = "typescript"
 description = "How the internet's layers work: an animated explainer of the five TCP/IP layers, one web request wrapped and unwrapped as nested colour squares, with demos on round trips, packet loss, routing, switching and bits, plus an OSI comparison"
 
 [commands]
-setup = "uv sync"
-test = "uv run pytest -q"
-lint = "uv run ruff check ."
+setup = "pnpm install && prek install"
+test = "pnpm test"
+lint = "pnpm lint"
+typecheck = "pnpm typecheck"
+dev = "pnpm dev"
