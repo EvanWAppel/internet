@@ -20,7 +20,7 @@ before each merge to `main`. Target (proposed): live by Sunday 2026-12-27.
 - [ ] T-S05 GitHub Actions CI (lint, typecheck, test, build); required check on `main` after it first runs
 
 ## G2 · Oracle
-- [ ] T-O01 Page harness and boot contract shared by legacy and TS (stubs per PRD: RAF, clock, IntersectionObserver, ResizeObserver, layout at three widths, `matchMedia`, recording 2D context incl. offscreen canvas, `fonts.load`, pointer capture)
+- [ ] T-O01 Page harness and boot contract shared by legacy and TS (stubs per PRD: RAF, clock, IntersectionObserver, ResizeObserver, layout in four width regimes, rAF timestamps from the stubbed clock, IntersectionObserver hide/show, `matchMedia`, recording 2D context incl. offscreen canvas, `fonts.load`, pointer capture)
 - [ ] T-O02 Snapshot projection: visible text, ARIA attributes, SVG `innerHTML`, canvas trace; numbers quantized for committed files, exact in lockstep (D-009)
 - [ ] T-O03 Scenarios per PRD: hero playback, controls, scrub, drag, widths, reduced motion; each demo's inputs
 - [ ] T-O04 Record goldens; harness test asserts legacy matches its own goldens
