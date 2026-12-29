@@ -49,6 +49,20 @@ const encodeLog = (log: unknown): string =>
   );
 const sha = (s: string): string => createHash("sha256").update(s).digest("hex");
 
+// domState separates diagrams with newlines. A number never crosses one,
+// so each unchanged line needs rounding only once per recording interval.
+function encodeFrames(frames: [string][]): string {
+  const rounded = new Map<string, string>();
+  const line = (s: string) => {
+    const hit = rounded.get(s);
+    if (hit !== undefined) return hit;
+    const value = quantizeText(s);
+    rounded.set(s, value);
+    return value;
+  };
+  return JSON.stringify(frames.map(([state]) => [state.split("\n").map(line).join("\n")]));
+}
+
 const FONT_PX = /(\d+(?:\.\d+)?)px/;
 /** The 2D methods a page may call; anything else reads as undefined, as in a browser. */
 const METHODS = new Set([
@@ -180,7 +194,7 @@ export class Page {
   /** Full logs since the last record, for lockstep diffs against another page. */
   lastLogs: Record<string, Call[]> = {};
   /** The DOM state (SVG markup and text) after every frame since the last record. */
-  private frameLog: Call[] = [];
+  private frameLog: [string][] = [];
 
   private constructor(private readonly o: PageOptions) {
     this.L = layout(o.width, o.height);
@@ -370,16 +384,43 @@ export class Page {
     await this.settle();
   }
 
+  // A frame often changes only one of the six diagrams. Cache by element
+  // so replacing a node with another of the same id cannot reuse its markup.
+  private readonly diagrams = new WeakMap<
+    Element,
+    { observer: MutationObserver; markup?: string }
+  >();
+
+  private diagram(id: string): string {
+    const el = this.window.document.getElementById(id);
+    if (!el) return "undefined|undefined|undefined";
+    let entry = this.diagrams.get(el);
+    if (!entry) {
+      const observer = new this.window.MutationObserver(() => {
+        const cached = this.diagrams.get(el);
+        if (cached) delete cached.markup;
+      });
+      observer.observe(el, {
+        subtree: true,
+        childList: true,
+        characterData: true,
+        attributes: true,
+      });
+      entry = { observer };
+      this.diagrams.set(el, entry);
+    }
+    // act() can step several frames before the observer callback runs.
+    if (entry.observer.takeRecords().length || entry.markup === undefined) {
+      entry.markup = `${el.getAttribute("viewBox")}|${el.style.height}|${el.innerHTML}`;
+    }
+    return entry.markup;
+  }
+
   /** Every SVG and output text, as one string. */
   private domState(): string {
     const d = this.window.document;
     const parts: string[] = [];
-    for (const id of SVG_IDS) {
-      const el = d.getElementById(id);
-      parts.push(
-        `${el?.getAttribute("viewBox")}|${(el as HTMLElement | null)?.style.height}|${el?.innerHTML}`,
-      );
-    }
+    for (const id of SVG_IDS) parts.push(this.diagram(id));
     for (const id of TEXT_IDS) parts.push(d.getElementById(id)?.textContent ?? "");
     return parts.join("\n");
   }
@@ -406,9 +447,7 @@ export class Page {
     };
     const svg: PageRecord["svg"] = {};
     for (const id of SVG_IDS) {
-      const el = byId(id);
-      const markup = `${el?.getAttribute("viewBox")}|${(el as HTMLElement | null)?.style.height}|${el?.innerHTML}`;
-      svg[id] = sha(quantizeText(markup));
+      svg[id] = sha(quantizeText(this.diagram(id)));
     }
     const canvases: PageRecord["canvases"] = {};
     this.lastLogs = {};
@@ -423,7 +462,7 @@ export class Page {
       r.log = [];
     }
     // Per-frame DOM states, hashed like a canvas log; empty when no frames ran.
-    canvases.frames = { calls: this.frameLog.length, hash: sha(encodeLog(this.frameLog)) };
+    canvases.frames = { calls: this.frameLog.length, hash: sha(encodeFrames(this.frameLog)) };
     this.lastLogs.frames = this.frameLog;
     this.frameLog = [];
     return { label, text, attrs, svg, canvases };

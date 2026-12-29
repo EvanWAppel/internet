@@ -54,3 +54,11 @@ The durable *why*. One entry per decision with a **real trade-off** — what was
 **Chose:** G0–G6 in order, one branch and PR per group, a fresh-context review before each merge.
 **Rejected:** fanning out the five demos to worktree subagents.
 **Why:** the demos are independent, but they share `src/util.ts`, `src/dom.ts` and the one page golden, and each is small; parallel worktrees would mostly add merge work.
+
+## D-011 · 2026-12-29 · Reuse unchanged diagram markup in the page harness *(drafted — awaiting Evan)*
+
+The harness now serializes each diagram when it changes and rounds each distinct line once
+per recording interval. A mutation observer invalidates the saved markup, including edits
+to a child between two frames in the same clock step. This adds bookkeeping, but serializing
+all six diagrams on every frame made the text-fitting test exceed 60 seconds under load.
+The timeout, frame count, exact logs and committed goldens stay the same.
