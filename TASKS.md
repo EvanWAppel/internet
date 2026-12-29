@@ -27,9 +27,9 @@ before each merge to `main`. Target (proposed): live by Sunday 2026-12-27.
 - [x] T-O05 Fold in the PR #3 review: quantize floats inside canvas strings; per-frame DOM snapshots; browser-like context Proxy; prev at 1.2 s, hover, longer short-route runs, RTT label band; distinct offscreen names
 
 ## G3 · Pure modules (test-first)
-- [ ] T-M01 `src/util.ts`: `clamp`, `mix`, `sm`, colours, `R`/`Q`/`T`
-- [ ] T-M02 `src/hero/journey.ts`: steps, segment lengths, `t0`/`dur`/`total`, `at()`; cross-checked against legacy internals
-- [ ] T-M03 `find()` shortest path and `bitsOf()`; unit tests (cut links, no route, empty input → space, 4-byte cut that splits a multibyte character)
+- [x] T-M01 `src/util.ts`: `clamp`, `mix`, `sm`, colours, `R`/`Q`/`T`
+- [x] T-M02 `src/hero/journey.ts`: steps, segment lengths, `t0`/`dur`/`total`, `at()`; cross-checked against legacy internals
+- [x] T-M03 `find()` shortest path and `bitsOf()`; unit tests (cut links, no route, empty input → space, 4-byte cut that splits a multibyte character)
 
 ## G4 · UI (test-first, against goldens)
 - [ ] T-U01 `src/styles.css` verbatim; `index.html` shell
