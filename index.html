@@ -2,6 +2,47 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>How the internet's layers work</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head><body>
-<script type="module" src="/src/main.ts"></script>
-</body></html>
+<section id="hero"><canvas id="cv" role="img" aria-label="Your request as nested colour squares. Each layer adds a ring around it. On the wire the squares break into bits, and at the server the rings come off again."></canvas>
+<h1>Every click is wrapped four times</h1>
+<div id="sq"></div>
+<div id="cap"><div class="caps" id="caps"></div><p id="dat"></p>
+<div class="ctl"><button id="prev" aria-label="Previous step"><svg viewBox="0 0 18 18"><path d="M2 1h3v16H2zM17 1v16L6 9z"/></svg></button><button id="play" aria-label="Pause"><svg viewBox="0 0 18 18"><path id="pi"/></svg></button><button id="next" aria-label="Next step"><svg viewBox="0 0 18 18"><path d="M13 1h3v16h-3zM1 1v16l11-8z"/></svg></button><button id="speed" class="o" aria-label="Playback speed"><span>1×</span></button><span id="cnt"></span></div></div>
+<div id="route"><svg id="prof" aria-hidden="true"></svg><input id="scrub" type="range" min="0" step="0.1" value="0" aria-label="Position in the journey"></div>
+</section>
+<main>
+<section class="lay" style="--c:var(--app);--f:var(--phy)"><h2>Application</h2>
+<div class="two"><p class="lead">Programs agree on what to say.</p><p>This is the layer you touch. Your browser and the server speak HTTP. Mail apps speak SMTP and IMAP. None of them know or care how the bytes get there.</p></div>
+<div class="demo"><h3>Waiting is mostly round trips. Drag the server further away.</h3><label for="rtt" id="rttl" style="font-weight:600"></label><input id="rtt" type="range" min="5" max="300" step="5" value="120"><div id="bars" style="display:grid;gap:28px"></div></div>
+<dl class="two notes"><div><dt>DNS finds the address</dt><dd>It turns example.com into a number such as 198.51.100.20, because the layers below only deal in numbers.</dd></div><div><dt>TLS keeps it private</dt><dd>It proves the server's identity, then encrypts. Everyone along the way can carry the message, but not read it.</dd></div></dl></section>
+
+<section class="lay" id="tra" style="--c:var(--tra);--f:var(--phy)"><h2>Transport</h2>
+<div class="two"><p class="lead">A reliable conversation on an unreliable road.</p><p>The network below may lose, delay or reorder anything. TCP numbers every byte, the receiver confirms what arrived, and the sender repeats whatever goes missing.</p></div>
+<div class="demo"><h3>Choose a packet to lose.</h3><div class="ctl" id="lose"></div><svg id="sTra" role="img" aria-label="TCP resends the lost packet and holds later ones until it arrives. UDP carries on without it."></svg><p class="out" id="oTra"></p></div>
+<dl class="two notes"><div><dt>Ports pick the program</dt><dd>One machine runs many conversations. Port 443 means the secure web server, and a temporary port marks your browser's side.</dd></div><div><dt>TCP also watches its speed</dt><dd>Loss usually means a crowded road, so it slows down and then probes for more room.</dd></div></dl></section>
+
+<section class="lay" id="net" style="--c:var(--net);--f:#fff"><h2>Network</h2>
+<div class="two"><p class="lead">Every router picks only the next hop.</p><p>IP gives each machine an address that works across the world. No router knows the whole journey. Each compares the destination with its table, chooses the most specific match, and passes the packet on.</p></div>
+<div class="demo"><h3>Tap a line to cut it. Lower numbers are cheaper links.</h3><svg id="sNet" role="group" aria-label="Map of routers between you and a site"></svg><p class="out" id="oNet" aria-live="polite"></p><div class="ctl"><button id="cut"><span>Cut the route</span></button><button id="fix" class="o"><span>Repair all</span></button></div></div>
+<dl class="two notes"><div><dt>A network of networks</dt><dd>Tens of thousands of separately run networks use BGP to tell each other which addresses they can reach. Business deals shape those routes as much as distance does.</dd></div><div><dt>Lost packets don't circle forever</dt><dd>Every router subtracts one from the packet's time to live (TTL). At zero, it is thrown away.</dd></div></dl></section>
+
+<section class="lay" id="lin" style="--c:var(--lin);--f:#fff"><h2>Link</h2>
+<div class="two"><p class="lead">To the next machine, and no further.</p><p>Ethernet and Wi-Fi carry a frame across a single hop. It is addressed to a hardware (MAC) address nearby, and it is thrown away and rebuilt at every router.</p></div>
+<div class="demo"><h3>Send a frame. The first time, the switch doesn't know the port, so it tries them all.</h3><div class="ctl" id="devs"></div><svg id="sLin" role="img" aria-label="A switch joining a laptop, phone, television and printer"></svg><p class="out" id="oLin" aria-live="polite"></p></div>
+<dl class="two notes"><div><dt>Two addresses, two jobs</dt><dd>The IP address names the final destination. The MAC address names whoever is next. ARP, or Neighbor Discovery on IPv6, finds the MAC address for a local IP address.</dd></div><div><dt>Damage is caught here first</dt><dd>A checksum on every frame exposes flipped bits, and a bad frame is dropped.</dd></div></dl></section>
+
+<section class="lay" id="phy" style="--c:var(--phy);--f:#fff"><h2>Physical</h2>
+<div class="two"><p class="lead">Ones and zeros become something real.</p><p>At the bottom there are no messages, only voltage on copper, light in glass, or radio through air. This layer decides what a one looks like and how fast they can follow each other.</p></div>
+<div class="demo"><label for="txt"><h3>Type up to three letters and see them on the wire.</h3></label><input id="txt" maxlength="3" value="Hi" autocomplete="off" spellcheck="false"><svg id="sPhy" role="img" aria-label="The same bits drawn as voltage, light pulses and a radio wave"></svg><p>Simplified to one bit per beat. Real links pack several bits into each one.</p></div>
+<dl class="two notes"><div><dt>Distance has a hard floor</dt><dd>Light in ordinary glass fiber covers about 200,000 km a second. The 5,600 km from New York to London takes at least 28 ms each way, however fast the equipment is.</dd></div><div><dt>Oceans are crossed by cable</dt><dd>Nearly all traffic between continents runs through fiber on the seabed, not satellites.</dd></div></dl></section>
+
+<section class="end"><h2>All that wrapping weighs almost nothing</h2>
+<div id="frame" role="img" aria-label="A 1,518 byte frame drawn to scale: 80 bytes of labels and 1,438 bytes of your data"></div><div class="key" id="key"></div>
+<p class="fine" style="padding:0">A full-size Ethernet frame is 1,518 bytes, drawn here to scale. Uses IPv4 and TCP without options, and one TLS 1.3 record per packet. Large TLS records span several packets, so the real cost is often lower.</p></section>
+<section class="end"><h2>Five layers here, seven in the textbook</h2>
+<p>The OSI model splits the top layer into three. It's why engineers call a router "layer 3", but the internet was built on the simpler TCP/IP model.</p>
+<div id="osi"></div>
+<p class="fine">Read the standards: <a href="https://www.rfc-editor.org/rfc/rfc9110">HTTP</a>, <a href="https://www.rfc-editor.org/rfc/rfc8446">TLS 1.3</a>, <a href="https://www.rfc-editor.org/rfc/rfc9293">TCP</a>, <a href="https://www.rfc-editor.org/rfc/rfc9000">QUIC</a>, <a href="https://www.rfc-editor.org/rfc/rfc791">IPv4</a>, <a href="https://www.rfc-editor.org/rfc/rfc8200">IPv6</a> and <a href="https://www.rfc-editor.org/rfc/rfc1122">the layer model</a>.</p></section>
+</main>
+<script type="module" src="/src/main.ts"></script></body></html>

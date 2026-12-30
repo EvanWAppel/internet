@@ -417,7 +417,7 @@ export class Page {
   }
 
   /** Every SVG and output text, as one string. */
-  private domState(): string {
+  domState(): string {
     const d = this.window.document;
     const parts: string[] = [];
     for (const id of SVG_IDS) parts.push(this.diagram(id));

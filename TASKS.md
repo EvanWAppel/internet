@@ -32,10 +32,10 @@ before each merge to `main`. Target (proposed): live by Sunday 2026-12-27.
 - [x] T-M03 `find()` shortest path and `bitsOf()`; unit tests (cut links, no route, empty input → space, 4-byte cut that splits a multibyte character)
 
 ## G4 · UI (test-first, against goldens)
-- [ ] T-U01 `src/styles.css` verbatim; `index.html` shell
-- [ ] T-U02 Hero: paint, route line, controls, scrubber, drag, frame loop
-- [ ] T-U03 Demos: rtt, loss, routing, switch, bits; reference section
-- [ ] T-U04 Page golden test green (lockstep on every canvas call and per-frame DOM state; reads golden files directly, never `toMatchFileSnapshot`, so `vitest -u` can't let the TS page rewrite them); CSS parity test. Give no canvas an id that legacy's doesn't have
+- [x] T-U01 `src/styles.css` verbatim; `index.html` shell
+- [x] T-U02 Hero: paint, route line, controls, scrubber, drag, frame loop
+- [x] T-U03 Demos: rtt, loss, routing, switch, bits; reference section
+- [x] T-U04 Page golden test green (lockstep on every canvas call and per-frame DOM state; reads golden files directly, never `toMatchFileSnapshot`, so `vitest -u` can't let the TS page rewrite them); CSS parity test. Give no canvas an id that legacy's doesn't have
 
 ## G5 · Launch polish
 - [ ] T-P01 Self-host Familjen Grotesk (`@fontsource`, 400/500/600/700)
